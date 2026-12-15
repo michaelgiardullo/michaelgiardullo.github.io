@@ -124,32 +124,8 @@ article {
   background: #1a1a1a;
   border: 1px solid var(--rule);
   border-radius: 10px;
-  --pad: clamp(20px, 2.5vw, 30px);
-  padding: var(--pad);
+  padding: clamp(20px, 2.5vw, 30px);
 }
-.preview {
-  display: block;
-  margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) 10px;
-  border-radius: 9px 9px 0 0;
-}
-.preview img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: inherit;
-  border-bottom: 1px solid var(--rule);
-  filter: grayscale(1);
-}
-.preview:hover img, .preview:focus-visible img { filter: none; }
-.preview:hover { text-decoration: none; }
-.caption {
-  display: flex;
-  justify-content: space-between;
-  padding: 13px var(--pad) 4px;
-  color: var(--muted);
-  font-size: .78rem;
-}
-.preview:is(:hover, :focus-visible) .caption span:last-child { color: white; text-decoration: underline; }
 h3 {
   font-size: clamp(1.25rem, 2.15vw, 1.45rem);
   letter-spacing: -.035em;
@@ -157,20 +133,48 @@ h3 {
 }
 article p, dd { color: var(--muted); font-size: .96rem; line-height: 1.58; }
 article p { margin: 12px 0 24px; }
+.project-meta {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+}
 ul {
   display: flex;
   flex-wrap: wrap;
   list-style: none;
-  margin-top: auto;
   gap: 7px;
   padding: 0;
 }
-li {
+li, .project-link {
   font-size: .76rem;
   color: #d4d4d4;
   border: 1px solid #414141;
   border-radius: 4px;
   padding: 3px 9px;
+}
+.project-link {
+  flex: none;
+  position: relative;
+  white-space: nowrap;
+  border-color: #757575;
+  color: var(--ink);
+  font-weight: 500;
+}
+.project-link:hover, .project-link:focus-visible {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+}
+@media (pointer: coarse) {
+  .project-link::after { content: ""; position: absolute; inset: -9px -4px; }
+}
+@media (max-width: 28rem), (min-width: 46rem) and (max-width: 57rem) {
+  .project-meta { gap: 6px; }
+  ul { gap: 5px; }
+  li, .project-link { padding-inline: 6px; }
 }
 dl { gap: 24px 40px; }
 dt { font-weight: 600; letter-spacing: -.02em; font-size: 1.075rem; }
