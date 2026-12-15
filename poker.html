@@ -17,7 +17,7 @@
   <main id="deck">
     <div class="kicker" data-ja="New Poker Variation　/　6人テーブル">New Poker Variation &nbsp; / &nbsp; Six seats</div>
     <h1 data-ja="Bluff NLHE と Bluff PLO">Bluff NLHE &amp; Bluff PLO</h1>
-    <p class="lead" data-ja="ホールデムの手札2枚、オマハの4枚に、別のデッキから2枚を追加。フロップで2枚を伏せて捨て、リバーで相手が追加カードを残したかを読み合います。チャレンジで強い手が崩れることもあります。">Start with two cards in Hold’em or four in Omaha. Add two from a second deck, then discard two face down on the flop. On the river, a challenge can cost an opponent a key card.</p>
+    <p class="lead" data-ja="ホールデムの手札2枚、オマハの4枚に、別のデッキから2枚を追加。フロップで2枚を伏せて捨て、リバーで相手が追加カードを残したかを読み合います。チャレンジで相手の手が崩れ、弱い手でも勝てることがあります。">Start with two cards in Hold’em or four in Omaha. Add two from a second deck, then discard two face down on the flop. A river challenge can take away an opponent’s key card and let a weaker hand win.</p>
     <div class="figures">
       <div><strong>2.00×</strong><p data-ja="2人以上がストレート以上になる頻度。Bluff NLHEと通常のNLHEの比較。">Bluff NLHE doubles the rate of two or more seats holding a straight or better.</p></div>
       <div><strong>45.2%</strong><p data-ja="Bluff PLOで最強の手がフルハウス以上になる割合。通常のPLOは30.7%。">Share of Bluff PLO deals with a full house or better, up from 30.7% in PLO.</p></div>
@@ -39,7 +39,7 @@
         <label><span data-ja="徴収対象の割合（%）">Pots raked (%)</span><input id="share" type="number" min="0" max="100" step="any" placeholder="By game" aria-describedby="help"></label>
       </div>
       <p id="help" class="fine" data-ja="徴収割合は下表のゲーム別の値を使用します。数値を入れると全形式に適用し、空欄で元に戻ります。">The table shows the share of pots raked in each game. Enter a percentage to use it for all four, or clear it to reset.</p>
-      <div id="results" aria-live="polite">
+      <div id="estimate" aria-live="polite">
         <p id="warning" hidden data-ja="入力値を確認してください。">Check the four inputs.</p>
         <table id="revenue" class="odds">
           <thead><tr><th scope="col" data-ja="6人テーブル">Six seats</th><th scope="col">NLHE</th><th scope="col">Bluff NLHE</th><th scope="col">PLO</th><th scope="col">Bluff PLO</th></tr></thead>

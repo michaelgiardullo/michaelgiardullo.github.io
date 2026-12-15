@@ -57,6 +57,8 @@ jobs:
                         return x.right<y.left && Math.abs(x.bottom-y.bottom)<1 && Math.abs(y.right-a.parentElement.getBoundingClientRect().right)<1;
                       })""")
                       assert ok,(page,lang,width)
+                      assert js("return document.getElementById('revenue').offsetWidth === document.getElementById('ranks').offsetWidth")
+                      assert js("return document.querySelector('#terms').getBoundingClientRect().top >= document.querySelector('#revenue').getBoundingClientRect().bottom")
                       if page=='index.html':
                           assert js("return document.querySelectorAll('.project-actions').length===4 && document.querySelectorAll('article a[data-local]').length===5 && !document.querySelector('article:last-child a') && !document.body.innerText.toLowerCase().includes('dubluff')")
                           assert js("return [...document.querySelectorAll('a[data-local]')].every(a=>a.href.includes('?lang='+document.documentElement.lang))")
