@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title data-ja="New Poker Variation — 比較分析">New Poker Variation — Analytics</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="projects.css">
+  <script src="script.js?v=5" defer></script>
+  <script defer src="poker.js"></script>
+</head>
+<body>
+  <header>
+    <a data-local href="./#projects" data-ja="← 開発事例">← Projects</a>
+    <button class="language" hidden lang="ja">日本語</button>
+  </header>
+  <main id="deck">
+    <div class="kicker" data-ja="New Poker Variation　/　6人テーブル">New Poker Variation &nbsp; / &nbsp; Six seats</div>
+    <h1 data-ja="Bluff NLHE と Bluff PLO">Bluff NLHE &amp; Bluff PLO</h1>
+    <p class="lead" data-ja="ホールデムの手札2枚、オマハの4枚に、別のデッキから2枚を追加。フロップで2枚を伏せて捨て、リバーで相手が追加カードを残したかを読み合います。チャレンジで強い手が崩れることもあります。">Start with two cards in Hold’em or four in Omaha. Add two from a second deck, then discard two face down on the flop. On the river, a challenge can cost an opponent a key card.</p>
+    <div class="figures">
+      <div><strong>2.00×</strong><p data-ja="2人以上がストレート以上になる頻度。Bluff NLHEと通常のNLHEの比較。">Bluff NLHE doubles the rate of two or more seats holding a straight or better.</p></div>
+      <div><strong>45.2%</strong><p data-ja="Bluff PLOで最強の手がフルハウス以上になる割合。通常のPLOは30.7%。">Share of Bluff PLO deals with a full house or better, up from 30.7% in PLO.</p></div>
+      <div><strong data-ja="約448回に1回">1 in 448</strong><p data-ja="Bluff PLOでファイブカードが出る頻度。Bluff NLHEでは約639回に1回。">Five of a kind in Bluff PLO. In Bluff NLHE it’s about 1 in 639 deals.</p></div>
+    </div>
+    <h2 data-ja="リバーでの手役の比較">What reaches the river?</h2>
+    <p class="fine" data-ja="各形式1,000万回。全6人がリバーまで残ると仮定し、チャレンジ前に集計。分母はテーブル単位の配牌回数です。">10 million simulated deals per format. Each percentage is per deal, with all six players still in before any river challenges.</p>
+    <table class="odds">
+      <thead><tr><th scope="col" data-ja="テーブルでの結果">Table outcome</th><th scope="col">NLHE</th><th scope="col">Bluff NLHE</th><th scope="col">PLO</th><th scope="col">Bluff PLO</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" data-ja="2人以上がストレート以上">Two or more players with a straight or better</th><td><span>14.4%</span><i style="--amount:14.40645%" aria-hidden="true"></i></td><td class="bluff"><span>28.8%</span><i style="--amount:28.84718%" aria-hidden="true"></i></td><td><span>45.5%</span><i style="--amount:45.46385%" aria-hidden="true"></i></td><td class="bluff"><span>57.9%</span><i style="--amount:57.88461%" aria-hidden="true"></i></td></tr>
+        <tr><th scope="row" data-ja="最強の手がフルハウス以上">Best hand is a full house or better</th><td><span>12.0%</span><i style="--amount:11.99124%" aria-hidden="true"></i></td><td class="bluff"><span>34.3%</span><i style="--amount:34.28052%" aria-hidden="true"></i></td><td><span>30.7%</span><i style="--amount:30.74225%" aria-hidden="true"></i></td><td class="bluff"><span>45.2%</span><i style="--amount:45.16433%" aria-hidden="true"></i></td></tr>
+        <tr><th scope="row" data-ja="最強の手がフォーカード以上">Best hand is quads or better</th><td><span>1.1%</span><i style="--amount:1.06353%" aria-hidden="true"></i></td><td class="bluff"><span>7.0%</span><i style="--amount:6.9701%" aria-hidden="true"></i></td><td><span>3.4%</span><i style="--amount:3.40528%" aria-hidden="true"></i></td><td class="bluff"><span>12.1%</span><i style="--amount:12.14623%" aria-hidden="true"></i></td></tr>
+        <tr><th scope="row" data-ja="ファイブカード">Five of a kind</th><td><span>0.000%</span></td><td class="bluff"><span>0.156%</span></td><td><span>0.000%</span></td><td class="bluff"><span>0.223%</span></td></tr>
+      </tbody>
+    </table>
+    <p class="fine" data-ja="例　ボードのAが3枚、手札に通常のAと追加デッキのAがあればファイブカードが成立します。実戦ではフォールドやチャレンジで結果が変わります。">Five aces can come from three on the board, one regular ace and one from the second deck. Folds and challenges can change the outcome.</p>
+    <section class="economics">
+      <h2 data-ja="1テーブルのレーキ収入試算">What could one table earn?</h2>
+      <p class="fine" data-ja="6人・$1/$2の仮定。通常・追加デッキの両形式で同じ料率を適用します。総レーキは費用控除前で、実績や利益ではありません。">Illustrative six-seat $1/$2 cash game. Both formats use the same benchmark fees. Figures are gross rake before costs, with no measured revenue uplift assumed.</p>
+      <div class="settings">
+        <label><span data-ja="営業形態">Setting</span><select id="venue"><option value="live" data-ja="カジノ">Casino</option><option value="online" data-ja="オンライン">Online</option></select></label>
+        <label><span data-ja="通常の配牌数 / 時">Standard hands/h</span><input type="number" id="speed" min="1" max="300" value="30"></label>
+        <label><span data-ja="徴収対象の割合 %">Raked hands %</span><input type="number" min="0" max="100" value="75" id="eligible"></label>
+        <label><span data-ja="新形式の速度変化 %">Bluff pace Δ %</span><input type="number" id="pace" min="-100" max="100" value="0"></label>
+        <label><span data-ja="新形式のポット分布">Bluff pot mix</span><select id="mix"><option value="base" data-ja="同じ">Same</option><option value="high" data-ja="大きめ">Larger</option><option value="low" data-ja="小さめ">Smaller</option></select></label>
+      </div>
+      <div id="money" aria-live="polite"></div>
+      <p id="threshold" class="fine"></p>
+      <p class="fine" id="explain"></p>
+      <p class="fine" data-ja="1時間の総レーキ ＝ 配牌数 × 徴収対象の割合 × ポットごとに上限を適用した平均レーキ。月間は稼働300時間を想定。上限に達するとポットが増えても収入は変わりません。">Hourly gross = hands dealt × eligible share × average capped rake per eligible pot. A month assumes 300 active table hours. Above the cap, larger pots add no rake.</p>
+    </section>
+    <details id="method">
+      <summary data-ja="シミュレーション方法・前提">Simulation method and limits</summary>
+      <p data-ja="各比較で通常デッキの手札とボードを共通にし、追加カードは独立した52枚から配布。フロップで最も強い役を作る2枚を残し、Bluff PLOでは残りからさらに2枚を同様に選択。同点は配布順で決定。">Each pair shares the same regular cards and board. Extra cards come from an independent shuffled 52-card pack. Keep the pair making the strongest five-card flop hand. In Bluff PLO repeat with the remaining cards. Break ties by deal order.</p>
+      <p data-ja="通常のNLHEは手札0～2枚、Bluff NLHEは1～2枚、両PLOは必ず2枚を使用。賭け、フォールド、チャレンジは除外。楽しさや収益への効果は、実際の再参加率、配牌速度、ポット分布で検証が必要です。">NLHE uses zero to two hole cards, Bluff NLHE one or two, and both PLO games exactly two. The model excludes bets, folds and challenges. A player trial should measure replay rate, pace and pot sizes before drawing conclusions about enjoyment or revenue.</p>
+      <a href="poker-results.csv" download data-ja="集計結果をダウンロード（CSV）">Download simulation counts (CSV)</a>
+    </details>
+    <footer><span data-ja="参考料率　2026年12月15日確認">Rake benchmarks checked 15 Dec 2026</span> · <a href="https://www.redhawkcasino.com/wp-content/uploads/2026/03/RH-Poker-Room-2026-Rules-web-11x17-1.pdf" target="_blank" rel="noopener">Red Hawk Casino ↗</a> · <a href="https://www.pokerstars.com/poker/room/rake/" target="_blank" rel="noopener">PokerStars ↗</a></footer>
+  </main>
+</body>
+</html>

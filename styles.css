@@ -154,6 +154,12 @@ li, .project-link {
   border-radius: 4px;
   padding: 3px 9px;
 }
+.project-actions {
+  display: flex;
+  gap: 9px;
+  margin-left: auto;
+}
+.project-meta:has(.project-actions) { flex-wrap: wrap; row-gap: 14px; }
 .project-link {
   flex: none;
   position: relative;
@@ -169,6 +175,7 @@ li, .project-link {
   text-decoration: none;
 }
 @media (pointer: coarse) {
+  .project-meta:has(.project-actions) { row-gap: 18px; }
   .project-link::after { content: ""; position: absolute; inset: -9px -4px; }
 }
 @media (max-width: 28rem), (min-width: 46rem) and (max-width: 57rem) {

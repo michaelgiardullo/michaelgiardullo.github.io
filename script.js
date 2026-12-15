@@ -26,6 +26,11 @@
     for (const item of texts) item.el.textContent = item[lang];
     for (const item of labels) item.el.setAttribute('aria-label', item[lang]);
     for (const item of metadata) item.el.content = item[lang];
+    for (const link of document.querySelectorAll('a[data-local]')) {
+      const dest = new URL(link.href);
+      dest.searchParams.set('lang', lang);
+      link.href = dest.href;
+    }
     button.lang = lang === 'ja' ? 'en' : 'ja';
     button.textContent = lang === 'ja' ? 'English' : '日本語';
   }
