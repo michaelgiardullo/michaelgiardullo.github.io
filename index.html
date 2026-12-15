@@ -10,7 +10,7 @@
   <meta property="og:description" data-ja-content="東京を拠点に手がけたデータエンジニアリング、AI活用、製品設計の事例を紹介します。" content="Selected work in data engineering, applied AI and product design. Based in Tokyo, Japan.">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=ja2">
+  <link rel="stylesheet" href="styles.css?v=compact1">
   <script defer src="script.js?v=ja2"></script>
 </head>
 <body id="top">
@@ -44,81 +44,73 @@
       <h2 id="projects-title" data-ja="主な開発事例">Selected projects</h2>
       <div class="cards">
         <article>
-          <a class="preview" href="assets/previews/writer.webp" target="_blank" rel="noopener noreferrer"
-             aria-label="Enlarge AI Writing Engine sample screen" data-ja-label="AI脚本執筆支援ツールのサンプル画面を拡大表示">
-            <img src="assets/previews/writer.webp" alt="" width="1200" height="750" loading="lazy" decoding="async">
-            <span class="caption"><span data-ja="サンプル画面">Sample screen</span><span data-ja="拡大表示 ↗">Enlarge ↗</span></span>
-          </a>
           <h3 data-ja="AI脚本執筆支援ツール">AI Writing Engine</h3>
           <p data-ja="脚本術の専門書や脚本から、執筆中のシーンに役立つ箇所を検索するツールです。AIが登場人物の動きや情景をト書きとして提案し、セリフは脚本家が書きます。">I built a screenwriting tool that finds relevant passages in craft books and scripts. It drafts the action for a scene and leaves the dialogue to the writer.</p>
-          <ul aria-label="Writing engine technologies" data-ja-label="AI Writing Engineの使用技術">
-            <li>Python</li><li>PostgreSQL</li><li>RAG</li>
-          </ul>
+          <div class="project-meta">
+            <ul aria-label="Writing engine technologies" data-ja-label="AI Writing Engineの使用技術">
+              <li>Python</li><li>PostgreSQL</li><li>RAG</li>
+            </ul>
+            <a class="project-link" href="assets/previews/writer.webp" target="_blank" rel="noopener noreferrer"
+               aria-label="Preview AI Writing Engine sample screen" data-ja-label="AI脚本執筆支援ツールのサンプル画面を見る"><span data-ja="プレビュー">Preview</span> <span aria-hidden="true">↗</span></a>
+          </div>
         </article>
 
         <article>
-          <a class="preview" href="assets/previews/recruiting.webp" target="_blank" rel="noopener noreferrer"
-             aria-label="Enlarge AI Recruiting Engine sample screen" data-ja-label="AI採用支援ツールのサンプル画面を拡大表示">
-            <img src="assets/previews/recruiting.webp" alt="" width="1200" height="750" loading="lazy" decoding="async">
-            <span class="caption"><span data-ja="サンプル画面">Sample screen</span><span data-ja="拡大表示 ↗">Enlarge ↗</span></span>
-          </a>
           <h3 data-ja="AI採用支援ツール">AI Recruiting Engine</h3>
           <p data-ja="求人票をもとに候補者の検索キーワードを提案します。採用担当者は検索条件を確認し、候補者の経験が募集要件にどの程度合うかを日本語または英語で比較できます。">Recruiters can turn a job description into search terms, review the criteria and compare candidate experience against the role in English or Japanese.</p>
-          <ul aria-label="Recruiting engine technologies" data-ja-label="AI Recruiting Engineの使用技術">
-            <li>FastAPI</li><li>Pydantic</li><li>LLMs</li>
-          </ul>
+          <div class="project-meta">
+            <ul aria-label="Recruiting engine technologies" data-ja-label="AI Recruiting Engineの使用技術">
+              <li>FastAPI</li><li>Pydantic</li><li>LLMs</li>
+            </ul>
+            <a class="project-link" href="assets/previews/recruiting.webp" target="_blank" rel="noopener noreferrer"
+               aria-label="Preview AI Recruiting Engine sample screen" data-ja-label="AI採用支援ツールのサンプル画面を見る"><span data-ja="プレビュー">Preview</span> <span aria-hidden="true">↗</span></a>
+          </div>
         </article>
 
         <article>
-          <a class="preview" href="assets/previews/orders.webp" target="_blank" rel="noopener noreferrer"
-             aria-label="Enlarge E-commerce Simulator sample screen" data-ja-label="ECシミュレーターのサンプル画面を拡大表示">
-            <img src="assets/previews/orders.webp" alt="" width="1200" height="750" loading="lazy" decoding="async">
-            <span class="caption"><span data-ja="サンプル画面">Sample screen</span><span data-ja="拡大表示 ↗">Enlarge ↗</span></span>
-          </a>
           <h3 data-ja="ECシミュレーター">E-commerce Simulator</h3>
           <p data-ja="ECサイトを模擬し、注文が確定してからレポートに反映されるまでのデータの流れを再現しました。Kafkaで注文イベントを配信し、Sparkで処理した後、dbtで集計用のテーブルを作成します。">I built a simulated shop to follow an order from checkout through a streaming data pipeline. Kafka carries the events, Spark processes them and dbt builds the reporting tables.</p>
-          <ul aria-label="Simulator technologies" data-ja-label="ECシミュレーターの使用技術">
-            <li>Kafka</li><li>Spark</li><li>Delta Lake</li><li>dbt</li>
-          </ul>
+          <div class="project-meta">
+            <ul aria-label="Simulator technologies" data-ja-label="ECシミュレーターの使用技術">
+              <li>Kafka</li><li>Spark</li><li>Delta Lake</li><li>dbt</li>
+            </ul>
+            <a class="project-link" href="assets/previews/orders.webp" target="_blank" rel="noopener noreferrer"
+               aria-label="Preview E-commerce Simulator sample screen" data-ja-label="ECシミュレーターのサンプル画面を見る"><span data-ja="プレビュー">Preview</span> <span aria-hidden="true">↗</span></a>
+          </div>
         </article>
 
         <article>
-          <a class="preview" href="assets/previews/poker.webp" target="_blank" rel="noopener noreferrer"
-             aria-label="Enlarge DuBluff screenshot" data-ja-label="DuBluffの画面を拡大表示">
-            <img src="assets/previews/poker.webp" alt="" width="1200" height="750" loading="lazy" decoding="async">
-            <span class="caption"><span data-ja="スクリーンショット">Screenshot</span><span data-ja="拡大表示 ↗">Enlarge ↗</span></span>
-          </a>
           <h3>DuBluff</h3>
           <p data-ja="相手の手札に異議を唱えられたら、ポーカーの戦略はどう変わるのか。ブラフ専用のカードを考案し、ルールの違いによる勝率の変化を実際にプレイしながら比較できるシミュレーターを開発しました。">What happens to poker when players can challenge each other’s cards? I designed a second deck and built a playable simulator to compare the odds across rule changes.</p>
-          <ul aria-label="DuBluff technologies and disciplines" data-ja-label="DuBluffの技術分野">
-            <li data-ja="シミュレーション">Simulation</li><li data-ja="確率分析">Probability</li>
-          </ul>
+          <div class="project-meta">
+            <ul aria-label="DuBluff technologies and disciplines" data-ja-label="DuBluffの技術分野">
+              <li data-ja="シミュレーション">Simulation</li><li data-ja="確率分析">Probability</li>
+            </ul>
+            <a class="project-link" href="https://bluff-catch-rooms.onrender.com/" target="_blank" rel="noopener noreferrer"
+               aria-label="Play DuBluff" data-ja-label="DuBluffをプレイ"><span data-ja="プレイ">Play</span> <span aria-hidden="true">↗</span></a>
+          </div>
         </article>
 
         <article>
-          <a class="preview" href="https://turbeyen-staging.onrender.com/perfect-lines/" target="_blank" rel="noopener noreferrer"
-             aria-label="Visit Perfect Lines on Render" data-ja-label="RenderでPerfect Linesのサイトを開く">
-            <img src="assets/previews/lines.webp" alt="" width="1200" height="750" loading="lazy" decoding="async">
-            <span class="caption"><span data-ja="スクリーンショット">Screenshot</span><span data-ja="サイトを見る ↗">Visit site ↗</span></span>
-          </a>
-          <h3><a href="https://turbeyen-staging.onrender.com/perfect-lines/" target="_blank" rel="noopener noreferrer">Perfect Lines <span aria-hidden="true">↗</span></a></h3>
+          <h3>Perfect Lines</h3>
           <p data-ja="砂浜や芝生に長方形のバレーボールコートを正確に設営するための携帯用キットです。CADを使った部品設計から試作、オンラインストアの開発まで手がけました。">A portable kit for marking out a rectangular volleyball court on sand or grass. I designed the parts in CAD, built prototypes and developed the online store.</p>
-          <ul aria-label="Perfect Lines technologies and disciplines" data-ja-label="Perfect Linesの使用技術と開発工程">
-            <li>Fusion 360</li><li data-ja="試作">Prototyping</li><li>Django</li>
-          </ul>
+          <div class="project-meta">
+            <ul aria-label="Perfect Lines technologies and disciplines" data-ja-label="Perfect Linesの使用技術と開発工程">
+              <li>Fusion 360</li><li data-ja="試作">Prototyping</li><li>Django</li>
+            </ul>
+            <a class="project-link" href="https://turbeyen-staging.onrender.com/perfect-lines/" target="_blank" rel="noopener noreferrer"
+               aria-label="Visit the Perfect Lines website" data-ja-label="Perfect Linesのサイトを見る"><span data-ja="サイトを見る">Visit site</span> <span aria-hidden="true">↗</span></a>
+          </div>
         </article>
 
         <article>
-          <a class="preview" href="assets/previews/analytics.webp" target="_blank" rel="noopener noreferrer"
-             aria-label="Enlarge Analytics &amp; BI sample screen" data-ja-label="データ分析・BIのサンプル画面を拡大表示">
-            <img src="assets/previews/analytics.webp" alt="" width="1200" height="750" loading="lazy" decoding="async">
-            <span class="caption"><span data-ja="サンプル画面">Sample screen</span><span data-ja="拡大表示 ↗">Enlarge ↗</span></span>
-          </a>
           <h3 data-ja="データ分析・BI">Analytics &amp; BI</h3>
           <p data-ja="業務担当者と指標の定義をすり合わせ、SQLで集計ロジックを実装します。Power BIのレポートでは、利用者が集計値の内訳まで確認できるようにしています。">I work with teams to agree on what a metric means, translate that definition into SQL and build Power BI reports that let people explore the numbers behind it.</p>
-          <ul aria-label="Analytics technologies" data-ja-label="データ分析・BIの使用技術">
-            <li>Snowflake</li><li>SQL</li><li>Power BI</li><li>DAX</li>
-          </ul>
+          <div class="project-meta">
+            <ul aria-label="Analytics technologies" data-ja-label="データ分析・BIの使用技術">
+              <li>Snowflake</li><li>SQL</li><li>Power BI</li><li>DAX</li>
+            </ul>
+          </div>
         </article>
       </div>
     </section>
