@@ -36,7 +36,7 @@ const money=(v,d=2)=>v.toLocaleString('en-US',{style:'currency',currency:'USD',m
 const ja=()=>document.documentElement.lang==='ja';
 const fields=[...document.querySelectorAll('.settings input')];
 let live=true;
-const presets={live:['10','6','2',''],online:['5','2.75','2','']};
+const presets={live:['10','6','2','0.25',''],online:['5','2.75','2','0.50','']};
 const choose=(a,b,first)=>{
   el(a).setAttribute('aria-pressed',String(first));
   el(b).setAttribute('aria-pressed',String(!first));
@@ -45,7 +45,7 @@ function render(){
   const jp=ja(),bb=+el('bb').value,rate=+el('rate').value,cap=+el('cap').value;
   const override=el('share').value===''?null:+el('share').value/100;
   el('share').placeholder=jp?'ゲーム別':'By game';
-  const ante=live ? .25 : bb/4;
+  const ante=+el('ante').value;
   const ok=fields.every(input=>input.validity.valid && (input.value===''||Number.isFinite(+input.value*1e6)));
   const results=ok?games.flatMap(game=>[0,6*ante].map(extra=>scenario(game,extra,live,bb,rate,cap,override))):[];
   const valid=ok && results.every(Boolean);
@@ -54,7 +54,7 @@ function render(){
   if(!valid)return;
   const usd=x=>money(x,Math.abs(x*100-Math.round(x*100))>1e-8?4:2);
   const venue=live?(jp?'カジノ':'Casino'):(jp?'オンライン':'Online');
-  el('stakes').textContent=venue+' · '+usd(bb/2)+' / '+usd(bb)+(jp?'　新形式のアンティは1人':' · Bluff ante ')+usd(ante)+(live?'':(jp?'（¼ BB）':' (¼ BB)'))+(jp?'。6人で毎回合計':' × 6 seats = ')+usd(ante*6)+(jp?'を追加。':' added per deal.');
+  el('stakes').textContent=venue+' · '+usd(bb/2)+' / '+usd(bb)+(jp?'　NLHE・PLOはアンティなし。Bluffは1人':' · NLHE and PLO have no ante. Bluff only · ')+usd(ante)+(jp?'。6人で毎回合計':' × 6 seats = ')+usd(ante*6)+(jp?'を追加。':' added per deal.');
   el('terms').textContent=(jp?'毎時':'')+(live?30:80)+(jp?'ハンド、月間300時間稼働を仮定。経費控除前の試算。':' hands/hour · 300 hours/month · Gross estimates before costs. ')+(live?(jp?'$9超のポットが対象。':'Casino pots must exceed $9.'):(jp?'フロップ前は徴収なし。':'No flop, no rake.'));
   results.forEach((v,i)=>{
     const delta=v.hourly-results[i-i%2].hourly;
@@ -70,10 +70,32 @@ function changeVenue(next){
   choose('live','online',live);
   render();
 }
+// One frequency scale across every rank and game in the selected view.
+// Use unrounded values, including frequencies displayed as <0.001%.
+function colorFrequencies(cells, bySeat) {
+  const values = cells.map(td => Number(bySeat ? td.dataset.player : td.dataset.table));
+  const sorted = [...values].sort((a,b) => a-b);
+  const n = sorted.length;
+  const low = sorted[0], high = sorted[n-1];
+  const mid = (sorted[Math.floor((n-1)/2)] + sorted[Math.floor(n/2)]) / 2;
+  const red = [255,172,171], yellow = [255,239,163], green = [155,229,180];
+  function blend(a,b,t) {
+    return 'rgb(' + a.map((v,i) => Math.round(v + (b[i]-v)*t)).join(',') + ')';
+  }
+  cells.forEach((td,i) => {
+    const v = values[i];
+    td.style.setProperty('--heat', v < mid ? blend(red,yellow,(v-low)/(mid-low))
+      : blend(yellow,green,high===mid ? 0 : (v-mid)/(high-mid)));
+  });
+  [low,mid,high].forEach((v,i) => {
+    el(['heat-low','heat-mid','heat-high'][i]).textContent = v.toFixed(v===0 ? 0 : v<1 ? 3 : 2)+'%';
+  });
+}
 function ranks(bySeat){
   choose('best','seat',!bySeat);
-  el('ranks').classList.toggle('by-seat',bySeat);
-  for(const td of el('ranks').querySelectorAll('td')){
+  const cells = Array.from(el('ranks').querySelectorAll('td'));
+  colorFrequencies(cells, bySeat);
+  for(const td of cells){
     td.children[0].hidden=bySeat;
     td.children[1].hidden=!bySeat;
   }
@@ -89,3 +111,4 @@ document.querySelector('.settings').addEventListener('input',render);
 new MutationObserver(()=>{render();ranks(el('ranks').classList.contains('by-seat'))})
   .observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 render();
+ranks(false);

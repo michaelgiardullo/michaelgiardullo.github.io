@@ -1,0 +1,70 @@
+.architecture { width:min(94%,1180px); margin:28px auto 64px }
+.architecture h1 { font-size:clamp(1.95rem,3.6vw,2.85rem) }
+.architecture .subtitle { margin-top:6px; font-size:1rem }
+.system {
+  position:relative;
+  color:#161e26;
+  margin:23px 0 0;
+  padding:30px clamp(22px,3vw,40px) 24px;
+  border-radius:12px;
+  background-color:#fafbfc;
+  background-image:radial-gradient(#dfe2e6 .7px,transparent .8px);
+  background-size:16px 16px;
+}
+.layer {
+  position:relative; display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(38px,6vw,90px); padding:22px 20px 15px;
+  border:1px dashed #9ba4ac; border-radius:7px;
+}
+.layer+.layer { margin-top:32px }
+.layer h2 {
+  color:#505862; position:absolute; left:15px; top:-9px; padding:0 7px;
+  background:#fafbfc; font:bold 11px/17px "Helvetica Neue",Arial,sans-serif;
+  text-transform:uppercase; letter-spacing:.095em;
+}
+@media(min-width:761px) {
+  .system[data-edges*="cd"] .layer:nth-of-type(2) h2 { left:50%; transform:translateX(-50%) }
+}
+.part {
+  grid-area:1/var(--col); min-width:0; border:1px solid #bec5cc; border-radius:7px;
+  padding:12px 15px; background:white; box-shadow:0 2px 4px #28334209;
+}
+.brand { display:flex; align-items:center; gap:6px; font-size:13px; font-weight:600; color:#394450; line-height:1.2 }
+.brand svg { width:24px; height:24px; flex-shrink:0 }
+.brand span { margin-left:3px }
+.part h3 { font-size:clamp(1rem,1.52vw,1.19rem); line-height:1.23; margin:10px 0 4px; letter-spacing:-.025em }
+.part p { font-size:14px; color:#4b5460; line-height:1.38 }
+.wires { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:1 }
+.wires g { stroke:#303944; stroke-linejoin:round; stroke-width:1.45; fill:none }
+.insight { font-size:.96rem; margin:16px 0 0; max-width:97ch }
+.extras { display:flex; justify-content:space-between; align-items:baseline; gap:24px; border-top:1px solid #363636; margin-top:20px; padding-top:15px }
+.extras details { flex:1; margin:0 }
+.extras a { white-space:nowrap }
+.extras .note { margin:22px 0 0; max-width:80ch; font-size:.95rem }
+.extras h2 { font-size:1rem }
+.extras p { margin-top:5px }
+@media (min-width:761px) and (max-width:965px) {
+  .system { padding-inline:16px }
+  .layer { gap:34px; padding-inline:12px }
+  .part { padding:12px }
+  .brand { font-size:12px }
+  .part p { font-size:13px }
+}
+@media(max-width:760px){
+  .architecture { width:94%; margin-top:22px }
+  .architecture h1,.architecture .subtitle,.architecture .kicker { margin-inline:2% }
+  .system { padding:24px 15px 18px }
+  .layer { display:flex; flex-direction:column; gap:29px; padding:21px 16px 15px }
+  .layer h2 { font-size:10px; letter-spacing:.06em; left:9px }
+  .part { padding:12px 13px }
+  .part h3 { margin-top:8px }
+  .extras { flex-direction:column; gap:14px }
+}
+@media print {
+  :root { color-scheme:light }
+  header,.extras { display:none }
+  body { background:white; color:black }
+  .architecture { width:100%; margin-top:0 }
+  .architecture p,.architecture .kicker { color:#29323c }
+  .system { break-inside:avoid; print-color-adjust:exact }
+}
