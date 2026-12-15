@@ -14,6 +14,11 @@ function compute() {
   const labels=ja?['通常 / 時','新形式 / 時','新形式 / 月']:['Standard / hour','Bluff / hour','Bluff / month'];
   const valid=[...document.querySelectorAll('input')].every(i=>i.value!==''&&i.validity.valid);
   el('money').innerHTML=valid?values.map((v,i)=>'<div>'+labels[i]+'<strong>'+money(v)+'</strong></div>').join(''):(ja?'入力値を確認してください。':'Check the input values.');
+  const matchSpeed=(speed*fee(mix.base)/fee(mix.high)).toFixed(1);
+  el('threshold').textContent=valid && raked>0
+    ? (ja?'「大きめ」のポット分布なら、通常の毎時'+speed+'ハンドに対し、新形式は毎時約'+matchSpeed+'ハンドで同額のレーキ収入になります。'
+         :'With the larger pot mix, Bluff needs about '+matchSpeed+' hands per hour to match the rake from '+speed+' standard hands per hour.')
+    : '';
   const benchmark=live?(ja?'Red Hawk　$9超のポットの10%、上限$6。':'Red Hawk charges 10% on pots above $9, capped at $6. '):(ja?'PokerStars　フロップ到達時5%、上限$2.75。':'PokerStars charges 5% on eligible pots, capped at $2.75. No flop, no rake. ');
   const mixLabel=weights.join(' / ')+'%';
   el('explain').textContent=benchmark+(ja?'対象ポットは$20・$40・$80。構成比は通常25 / 50 / 25%、新形式は':'Eligible pots of $20, $40 and $80 have weights of 25 / 50 / 25% in standard play and ')+mixLabel+(ja?'です。':' in Bluff play.');

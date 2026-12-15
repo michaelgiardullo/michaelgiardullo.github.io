@@ -56,7 +56,7 @@ jobs:
                         const x=a.firstElementChild.getBoundingClientRect(),y=a.lastElementChild.getBoundingClientRect();
                         return x.right<y.left && Math.abs(x.bottom-y.bottom)<1 && Math.abs(y.right-a.parentElement.getBoundingClientRect().right)<1;
                       })""")
-                      if not ok: print("LAYOUT_FAIL",page,lang,width)
+                      assert ok,(page,lang,width)
                       if page=='index.html':
                           assert js("return document.querySelectorAll('.project-actions').length===4 && document.querySelectorAll('article a[data-local]').length===5 && !document.querySelector('article:last-child a') && !document.body.innerText.toLowerCase().includes('dubluff')")
                           assert js("return [...document.querySelectorAll('a[data-local]')].every(a=>a.href.includes('?lang='+document.documentElement.lang))")
@@ -66,6 +66,15 @@ jobs:
                   if lang=='en' and page in ['schema.html','recruiting.html','poker.html']:
                       snap(page.split('.')[0],0,1160,.7)
                   if page=='poker.html':
+                      import re, base64
+                      pdf=post('/goog/cdp/execute',{'cmd':'Page.printToPDF','params':{'preferCSSPageSize':True}})['data']
+                      pages=len(re.findall(rb'/Type\s*/Page\b',base64.b64decode(pdf)))
+                      print("Pages",lang,pages)
+                      assert pages==1
+                      assert js("return document.querySelector('#threshold').textContent.includes('25.0')")
+                      js("const s=document.querySelector('#mix');s.value='high';s.dispatchEvent(new Event('input',{bubbles:true}))")
+                      assert js("return document.querySelector('#money').textContent.includes('$108.00')")
+                      js("const s=document.querySelector('#mix');s.value='base';s.dispatchEvent(new Event('input',{bubbles:true}))")
                       print('Money',js("return document.getElementById('money').innerText"))
                       assert js("return document.querySelector('#money').textContent.includes('$90.00')")
                       js("const s=document.querySelector('#venue');s.value='online';s.dispatchEvent(new Event('change'))")
