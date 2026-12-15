@@ -57,7 +57,7 @@ jobs:
               if width in (390,1440):
                   import time
                   time.sleep(.2)
-                  raw=post('/goog/cdp/execute',{'cmd':'Page.captureScreenshot','params':{'format':'jpeg','quality':78,'captureBeyondViewport':True,'clip':{'x':0,'y':0,'width':width,'height':js('return document.documentElement.scrollHeight'),'scale':0.65 if width>800 else 1}})['data']
+                  raw=post('/goog/cdp/execute',{'cmd':'Page.captureScreenshot','params':{'format':'jpeg','quality':78,'captureBeyondViewport':True,'clip':{'x':0,'y':0,'width':width,'height':js('return document.documentElement.scrollHeight'),'scale':0.65 if width>800 else 1}}})['data']
                   for i in range(0,len(raw),1800):
                       print(f"FRAME_{width}_{i} "+raw[i:i+1800])
               for dest in ('projects','skills','top'):
