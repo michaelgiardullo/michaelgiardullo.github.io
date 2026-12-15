@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title data-ja="ECシミュレーターのテーブル関連図">Order Flow — Schema explorer</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="projects.css">
+  <script src="script.js?v=5" defer></script>
+  <script defer src="schema.js"></script>
+</head>
+<body>
+  <header>
+    <a data-local href="./#projects" data-ja="← 開発事例">← Projects</a>
+    <button class="language" hidden lang="ja">日本語</button>
+  </header>
+  <main id="schema">
+    <div class="kicker" data-ja="ECシミュレーター">E-commerce Simulator</div>
+    <h1 data-ja="テーブル関連図">Lakehouse schema explorer</h1>
+    <p id="summary" class="subtitle"></p>
+    <div class="controls">
+      <button id="keys" data-ja="テーブル間の関係">Relationships</button>
+      <button id="lineage" data-ja="データの流れ">Data lineage</button>
+      <button id="overview" data-ja="全体図">All tables</button>
+      <input type="search" id="search" autocomplete="off" aria-label="Find table or field" data-ja-label="テーブル名・列名を検索">
+    </div>
+    <div id="results" hidden></div>
+    <div id="view"></div>
+    <p class="note" data-ja="業務用の6スキーマを表示しています。キーは論理的な関係を示します。顧客IDは顧客の履歴をまたいで同じ人物を表します。">This snapshot covers six business schemas. Keys describe logical joins. Customer identity links span historical versions of a customer.</p>
+    <a data-local href="commerce.html" data-ja="処理の流れを見る →">View pipeline architecture →</a>
+  </main>
+</body>
+</html>

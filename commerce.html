@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title data-ja="ECシミュレーターのアーキテクチャ">E-commerce Simulator — Architecture</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="projects.css">
+  <script src="script.js?v=5" defer></script>
+  
+</head>
+<body>
+  <header>
+    <a data-local href="./#projects" data-ja="← 開発事例">← Projects</a>
+    <button class="language" hidden lang="ja">日本語</button>
+  </header>
+  <main class="flow">
+    <div class="kicker" data-ja="アーキテクチャ">Architecture</div>
+    <h1 data-ja="ECシミュレーター">E-commerce Simulator</h1>
+    <p class="subtitle" data-ja="注文イベントから日次売上レポートまで">From an order event to a daily sales report</p>
+    <ol>
+      <li>
+        <div class="stage"><h2 data-ja="注文と出荷をシミュレーション">Simulate checkout and fulfilment</h2><span>Python · JSON · Kafka</span></div>
+        <p data-ja="注文、明細、倉庫作業、出荷、キャンセル、返金を模擬し、JSON形式のイベントをKafkaのトピックに送信します。">The generator publishes orders, items, warehouse activity, shipments, cancellations and refunds as JSON events to Kafka topics.</p>
+      </li>
+      <li>
+        <div class="stage"><h2 data-ja="元のイベントを保存">Keep the original events</h2><span>Spark · Delta Lake</span></div>
+        <p data-ja="SparkがKafkaからイベントを読み、Bronze層に追記します。チェックポイントに読み込み位置を記録します。">Spark reads Kafka events into append-only Bronze tables. Checkpoints record how far ingestion has progressed.</p>
+      </li>
+      <li>
+        <div class="stage"><h2 data-ja="8つの業務テーブルに整理">Build eight business tables</h2><span>PySpark · Delta Lake</span></div>
+        <p data-ja="Silver層でイベントを検証し、キーに基づいて変更を反映します。1注文に複数の商品を持たせるため、注文と明細を別々に管理します。">Silver processing validates events and merges changes by key. Orders and line items stay separate so one basket can contain many products.</p>
+      </li>
+      <li>
+        <div class="stage"><h2 data-ja="レポート用の指標を集計">Calculate reporting metrics</h2><span>dbt-spark · SQL · Delta Lake</span></div>
+        <p data-ja="ステージングビューから中間集計を作ります。Gold層では注文を顧客・日付・倉庫と結び付け、7つのデータマートで集計します。">Staging views feed intermediate calculations. Gold dimensions and facts connect orders to customers, dates and warehouses. Seven marts aggregate the results.</p>
+      </li>
+      <li>
+        <div class="stage"><h2 data-ja="集計結果を確認">Inspect a reporting snapshot</h2><span>DuckDB · Streamlit</span></div>
+        <p data-ja="更新処理を実行して集計データをDuckDBに保存します。Streamlitはその時点のデータを読み、売上・返品・配送実績を表示します。">An explicit refresh copies the reporting data into a DuckDB snapshot. Streamlit reads that snapshot to explore sales, returns and delivery performance.</p>
+      </li>
+    </ol>
+    <a data-local href="schema.html" data-ja="50テーブルの関連図を見る →">Explore all 50 tables →</a>
+  </main>
+</body>
+</html>

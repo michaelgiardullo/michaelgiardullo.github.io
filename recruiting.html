@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title data-ja="AI採用支援ツールのアーキテクチャ">AI Recruiting Engine — Architecture</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="projects.css">
+  <script src="script.js?v=5" defer></script>
+  
+</head>
+<body>
+  <header>
+    <a data-local href="./#projects" data-ja="← 開発事例">← Projects</a>
+    <button class="language" hidden lang="ja">日本語</button>
+  </header>
+  <main class="flow">
+    <div class="kicker" data-ja="アーキテクチャ">Architecture</div>
+    <h1 data-ja="AI採用支援ツール">AI Recruiting Engine</h1>
+    <p class="subtitle" data-ja="求人票から根拠付きの候補者リストまで">From a job description to a shortlist with evidence</p>
+    <ol>
+      <li>
+        <div class="stage"><h2 data-ja="求人票を読み込む">Read the job description</h2><span>Python · FastAPI · Pydantic</span></div>
+        <p data-ja="採用担当者が求人票をPDF、DOCX、テキストのいずれかで登録します。アプリが本文を抽出し、根拠をたどれるよう各段落に番号を付けます。">A recruiter uploads a PDF, DOCX or text file. The app extracts the job description and numbers its passages so each requirement can cite a source.</p>
+      </li>
+      <li>
+        <div class="stage"><h2 data-ja="検索条件を確認">Confirm the search criteria</h2><span>ChatGPT · Pydantic</span></div>
+        <p data-ja="ChatGPTが必須条件と歓迎条件を根拠付きで整理します。採用担当者は検索を始める前にキーワードを確認します。">ChatGPT proposes required and preferred qualifications with supporting quotes. The recruiter reviews the search terms before discovery starts.</p>
+      </li>
+      <li>
+        <div class="stage"><h2 data-ja="候補者を検索">Find potential matches</h2><span>Ollama · Qwen · SQLite</span></div>
+        <p data-ja="ローカルの埋め込みモデルで要件と保存済みのプロフィールを照合します。公開ウェブ検索の結果も追加でき、重複するURLはまとめます。">Local embeddings match requirements to saved profile passages. An optional public web search adds cited leads. The app removes duplicate profile URLs.</p>
+      </li>
+      <li>
+        <div class="stage"><h2 data-ja="経歴と要件を照合">Check the evidence</h2><span>Python · ChatGPT</span></div>
+        <p data-ja="採用担当者がプロフィールを選択するかPDFを取り込みます。ChatGPTが経歴と求人要件を照合し、Pythonがキーワードの一致率を別途計算します。">The recruiter selects profiles or imports PDFs. ChatGPT compares the selected text with the job criteria. Python checks keyword coverage separately.</p>
+      </li>
+      <li>
+        <div class="stage"><h2 data-ja="候補者を比較">Review the shortlist</h2><span>SQLite · FastAPI</span></div>
+        <p data-ja="英語または日本語のレポートで、要件別の根拠とスコアを確認できます。未評価の候補者は順位に含めず、最終候補は採用担当者が選びます。">The report shows scores and supporting passages by requirement in English or Japanese. Unreviewed leads stay unranked. The recruiter makes the shortlist.</p>
+      </li>
+    </ol>
+  </main>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title data-ja="AI脚本執筆支援ツールのアーキテクチャ">AI Writing Engine — Architecture</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="projects.css">
+  <script src="script.js?v=5" defer></script>
+  
+</head>
+<body>
+  <header>
+    <a data-local href="./#projects" data-ja="← 開発事例">← Projects</a>
+    <button class="language" hidden lang="ja">日本語</button>
+  </header>
+  <main class="flow">
+    <div class="kicker" data-ja="アーキテクチャ">Architecture</div>
+    <h1 data-ja="AI脚本執筆支援ツール">AI Writing Engine</h1>
+    <p class="subtitle" data-ja="参考資料からシーンの執筆・講評まで">From reference library to reviewed scene</p>
+    <ol>
+      <li>
+        <div class="stage"><h2 data-ja="参考資料を2つのデータベースに整理">Build two reference libraries</h2><span>PDF · OCR · PostgreSQL</span></div>
+        <p data-ja="Pythonのワーカーが脚本術の専門書と脚本のPDFから本文を抽出・検証し、原文に分類情報と埋め込みを加えて保存します。">A Python worker extracts text from craft books and screenplays, checks it and stores the original passages with classifications and embeddings.</p>
+      </li>
+      <li>
+        <div class="stage"><h2 data-ja="シーンの概要を入力">Describe the scene</h2><span>FastAPI · Pydantic</span></div>
+        <p data-ja="作者があらすじ、登場人物、メモを入力します。アプリは内容を検証し、執筆ジョブを登録します。">The writer submits an outline, cast and notes. The app validates the inputs and queues a writing job.</p>
+      </li>
+      <li>
+        <div class="stage"><h2 data-ja="参考になる原文を選択">Find relevant examples</h2><span>Python · PostgreSQL · ChatGPT</span></div>
+        <p data-ja="Pythonが両方のデータベースを原文・解説・分類から検索します。ChatGPTが参考例を選び、必要に応じて作者に設定を確認します。">Python searches both collections by text, explanation and topic. ChatGPT selects examples and can ask the writer to clarify missing story details.</p>
+      </li>
+      <li>
+        <div class="stage"><h2 data-ja="ト書きを生成">Draft the action</h2><span>ChatGPT · RAG</span></div>
+        <p data-ja="あらすじと選んだ原文をChatGPTに渡し、柱とト書きを生成します。各登場人物のセリフ欄は空欄にします。">The outline and selected passages go to ChatGPT. It drafts scene headings and visible action, leaving blank dialogue blocks for each character.</p>
+      </li>
+      <li>
+        <div class="stage"><h2 data-ja="セリフを執筆し、講評を確認">Write dialogue and review</h2><span>Editor · ChatGPT</span></div>
+        <p data-ja="作者がセリフを書き、版を保存します。依頼するとChatGPTが該当箇所を示しながら講評し、修正は作者が判断します。">The author writes the dialogue and saves a version. On request, ChatGPT reviews that draft and cites specific lines. The author decides what to revise.</p>
+      </li>
+    </ol>
+  </main>
+</body>
+</html>
