@@ -1,0 +1,105 @@
+name: Portfolio browser check
+on:
+  push:
+    branches: ['portfolio/poker-table-revenue']
+permissions:
+  contents: read
+jobs:
+  layout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check navigation and responsive layout in Chrome
+        run: |
+          set -eu
+          if ! fc-list :lang=ja | grep -q .; then sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk; fi
+          python3 -m http.server 8000 --bind 127.0.0.1 >/dev/null 2>&1 &
+          chromedriver --port=9515 &
+          sleep 2
+          python3 - <<'PY'
+          import json, urllib.request
+          def call(route, payload):
+              req = urllib.request.Request("http://127.0.0.1:9515/session"+route, data=json.dumps(payload).encode(), headers={"Content-Type":"application/json"})
+              with urllib.request.urlopen(req) as r:
+                  return json.load(r)['value']
+          options = {'browserName':'chrome','goog:chromeOptions':{'args':['--headless=new','--disable-dev-shm-usage']}}
+          session = call('',{'capabilities':{'alwaysMatch':options}})['sessionId']
+          def post(route, payload):
+              return call('/'+session+route,payload)
+          def js(src):
+              return post('/execute/sync',{'script':src,'args':[]})
+
+          import time
+          base="http://127.0.0.1:8000/"
+          def size(width):
+              post('/goog/cdp/execute',{'cmd':'Emulation.setDeviceMetricsOverride','params':{'width':width,'height':900,'deviceScaleFactor':1,'mobile':False}})
+          def snap(name,sy=0,h=1000,scale=.8):
+              raw=post('/goog/cdp/execute',{'cmd':'Page.captureScreenshot','params':{'format':'webp','quality':77,'captureBeyondViewport':True,'clip':{'x':0,'y':sy,'width':js("return innerWidth"),'height':h,'scale':scale}}})['data']
+              for i in range(0,len(raw),1800):
+                  print(f"FRAME_{name}_{i} "+raw[i:i+1800])
+          def go(page):
+              post('/url',{'url':base+page+'?lang=en'})
+          for page in ['poker.html']:
+              size(1440)
+              go(page)
+              for lang in ['en','ja']:
+                  if lang=='ja':
+                      js("document.querySelector('.language').click()")
+                  assert js("return document.documentElement.lang")==lang
+                  for width in [320,375,390,430,736,768,960,1024,1200,1440]:
+                      size(width)
+                      ok=js("""return document.documentElement.scrollWidth<=innerWidth &&
+                      [...document.querySelectorAll('.project-actions')].every(a=>{
+                        const x=a.firstElementChild.getBoundingClientRect(),y=a.lastElementChild.getBoundingClientRect();
+                        return x.right<y.left && Math.abs(x.bottom-y.bottom)<1 && Math.abs(y.right-a.parentElement.getBoundingClientRect().right)<1;
+                      })""")
+                      assert ok,(page,lang,width)
+                      if page=='index.html':
+                          assert js("return document.querySelectorAll('.project-actions').length===4 && document.querySelectorAll('article a[data-local]').length===5 && !document.querySelector('article:last-child a') && !document.body.innerText.toLowerCase().includes('dubluff')")
+                          assert js("return [...document.querySelectorAll('a[data-local]')].every(a=>a.href.includes('?lang='+document.documentElement.lang))")
+                          if (width,lang) in [(390,'ja'),(1440,'en')]:
+                              snap('cards'+lang,js('return document.getElementById("projects").offsetTop'),js('return document.getElementById("projects").offsetHeight'),.7)
+                      if page=='poker.html' and width==375 and lang=='en': snap('phone',0,2180,.95)
+                  if lang=='en' and page in ['schema.html','recruiting.html','poker.html']:
+                      snap(page.split('.')[0],0,1870,.65)
+                  if page=='poker.html':
+                      import re, base64
+                      pdf=post('/goog/cdp/execute',{'cmd':'Page.printToPDF','params':{'preferCSSPageSize':True}})['data']
+                      pages=len(re.findall(rb'/Type\s*/Page\b',base64.b64decode(pdf)))
+                      print("Pages",lang,pages)
+                      def click(id):
+                          js("document.getElementById('"+id+"').click()")
+                      def row(n):
+                          return js("return Array.from(document.querySelector('#revenue').tBodies[0].rows["+str(n)+"].cells).slice(1).map(c=>c.textContent)")
+                      def setVal(id,v):
+                          js("const e=document.getElementById('"+id+"');e.value='"+str(v)+"';e.dispatchEvent(new Event('input',{bubbles:true}))")
+                      print('Money',row(1),row(3),row(4))
+                      assert row(1)==['$30.30','$31.80','$55.17','$56.67']
+                      assert row(3)==['$44.18','$46.24','$78.00','$80.63']
+                      assert js("return document.querySelectorAll('#ranks tbody tr').length==11 && document.querySelectorAll('input').length==4")
+                      click('seat')
+                      assert js("return document.querySelector('#ranks tbody tr:nth-child(2) td').innerText.includes('43.83%')")
+                      click('best')
+                      click('online')
+                      print('Money',row(1),row(3),row(4))
+                      assert row(3)==['$58.40','$62.67','$100.80','$106.38']
+                      assert row(1)==['$30.30','$33.30','$55.17','$58.17']
+                      setVal('share',0)
+                      assert row(3)==['$0.00']*4
+                      setVal('share',50)
+                      setVal('cap',0.01)
+                      assert row(3)==['$0.40']*4
+                      setVal('bb',4)
+                      assert row(0)==['$6.00','$12.00']*2
+                      setVal('rate',0)
+                      assert row(3)==['$0.00']*4
+                      setVal('rate',101)
+                      assert js("return document.getElementById('revenue').hidden")
+                      for key,v in zip(['rate','cap','bb','share'],[5,2.75,2,'']):setVal(key,v)
+                      click('live')
+                      assert pages==1
+              print('PASS',page)
+          PY

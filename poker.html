@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title data-ja="New Poker Variation — 比較分析">New Poker Variation — Analytics</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="projects.css">
+  <link rel="stylesheet" href="projects.css?v=6">
   <script src="script.js?v=5" defer></script>
-  <script defer src="poker.js"></script>
+  <script defer src="poker.js?v=6"></script>
 </head>
 <body>
   <header>
@@ -23,40 +23,88 @@
       <div><strong>45.2%</strong><p data-ja="Bluff PLOで最強の手がフルハウス以上になる割合。通常のPLOは30.7%。">Share of Bluff PLO deals with a full house or better, up from 30.7% in PLO.</p></div>
       <div><strong data-ja="約448回に1回">1 in 448</strong><p data-ja="Bluff PLOでファイブカードが出る頻度。Bluff NLHEでは約639回に1回。">Five of a kind in Bluff PLO. In Bluff NLHE it’s about 1 in 639 deals.</p></div>
     </div>
-    <h2 data-ja="リバーでの手役の比較">What reaches the river?</h2>
-    <p class="fine" data-ja="各形式1,000万回。全6人がリバーまで残ると仮定し、チャレンジ前に集計。分母はテーブル単位の配牌回数です。">10 million simulated deals per format. Each percentage is per deal, with all six players still in before any river challenges.</p>
-    <table class="odds">
+    <section id="operator">
+      <div class="split">
+        <h2 data-ja="1テーブルの総レーキ収入">Gross rake per table</h2>
+        <div class="tabs">
+          <button id="live" type="button" data-ja="カジノ" aria-pressed="true">Casino</button>
+          <button id="online" type="button" data-ja="オンライン" aria-pressed="false">Online</button>
+        </div>
+      </div>
+      <p id="stakes"></p>
+      <div class="settings">
+        <label><span data-ja="レーキ率（%）">Rake (%)</span><input id="rate" type="number" min="0" max="100" step="any" required value="10"></label>
+        <label><span data-ja="上限額（$ / ポット）">Cap per pot ($)</span><input id="cap" type="number" min="0" step="any" required value="6"></label>
+        <label><span data-ja="ビッグブラインド（$）">Big blind ($)</span><input id="bb" type="number" min="0.01" step="any" required value="2"></label>
+        <label><span data-ja="徴収対象の割合（%）">Pots raked (%)</span><input id="share" type="number" min="0" max="100" step="any" placeholder="By game" aria-describedby="help"></label>
+      </div>
+      <p id="help" class="fine" data-ja="徴収割合は下表のゲーム別の値を使用します。数値を入れると全形式に適用し、空欄で元に戻ります。">The table shows the share of pots raked in each game. Enter a percentage to use it for all four, or clear it to reset.</p>
+      <div id="results" aria-live="polite">
+        <p id="warning" hidden data-ja="入力値を確認してください。">Check the four inputs.</p>
+        <table id="revenue" class="odds">
+          <thead><tr><th scope="col" data-ja="6人テーブル">Six seats</th><th scope="col">NLHE</th><th scope="col">Bluff NLHE</th><th scope="col">PLO</th><th scope="col">Bluff PLO</th></tr></thead>
+          <tbody><tr><th scope="row" data-ja="開始時のポット">Starting pot</th><td></td><td class="bluff"></td><td></td><td class="bluff"></td></tr>
+          <tr><th scope="row" data-ja="平均ポット">Average pot</th><td></td><td class="bluff"></td><td></td><td class="bluff"></td></tr>
+          <tr><th scope="row" data-ja="徴収対象の割合">Pots raked</th><td></td><td class="bluff"></td><td></td><td class="bluff"></td></tr>
+          <tr><th scope="row" data-ja="レーキ / 時">Rake / hour</th><td></td><td class="bluff"></td><td></td><td class="bluff"></td></tr>
+          <tr><th scope="row" data-ja="増収 / 時">Extra / hour</th><td></td><td class="bluff"></td><td></td><td class="bluff"></td></tr>
+          <tr><th scope="row" data-ja="レーキ / 月">Rake / month</th><td></td><td class="bluff"></td><td></td><td class="bluff"></td></tr></tbody>
+        </table>
+        <p id="terms" class="fine"></p>
+      </div>
+      <p class="fine" data-ja="PokerStarsの6人卓（$1/$2）の平均はNLHEが$30.30、PLOが$55.17。両試算はこの実測値を基に、ベットやフォールドの頻度を変えずにアンティのみを加算。上限に達したポットのレーキは増えません。">PokerStars six-handed $1/$2 averages were $30.30 in NLHE and $55.17 in PLO. Both projections use those online figures. Bluff adds only the antes, with betting and folds unchanged. Pots already at the cap earn no extra rake.</p>
+    </section>
+    <section class="ranks">
+      <div class="split">
+        <h2 data-ja="リバーでの役の分布">Every hand at the river</h2>
+        <div class="tabs">
+          <button id="best" type="button" aria-pressed="true" data-ja="テーブル最強の手">Best at table</button>
+          <button id="seat" type="button" aria-pressed="false" data-ja="プレイヤー別">Per player</button>
+        </div>
+      </div>
+      <p class="fine" id="scope" data-ja="各形式1,000万回のシミュレーション。全6人がリバーまで残り、チャレンジ前の最強の手を1回ずつ集計。">Best hand among six players in 10 million simulated deals per format, before any river challenges. Nobody folds.</p>
+      <table class="odds" id="ranks">
+        <thead><tr><th scope="col" data-ja="役">Hand rank</th><th scope="col">NLHE</th><th scope="col">Bluff NLHE</th><th scope="col">PLO</th><th scope="col">Bluff PLO</th></tr></thead>
+        <tbody>
+        <tr><th scope="row" data-ja="ハイカード">High card</th><td><span>0.053%</span><span hidden>17.41%</span><i style="--amount:0.05316%;--seat:17.405301666666666%" aria-hidden="true"></i></td><td class="bluff"><span>&lt;0.001%</span><span hidden>5.25%</span><i style="--amount:0.0001%;--seat:5.24893%" aria-hidden="true"></i></td><td><span>0%</span><span hidden>2.99%</span><i style="--amount:0%;--seat:2.988548333333333%" aria-hidden="true"></i></td><td class="bluff"><span>0%</span><span hidden>0.458%</span><i style="--amount:0%;--seat:0.45833666666666667%" aria-hidden="true"></i></td></tr>
+        <tr><th scope="row" data-ja="ワンペア">One pair</th><td><span>16.12%</span><span hidden>43.83%</span><i style="--amount:16.12112%;--seat:43.826545%" aria-hidden="true"></i></td><td class="bluff"><span>3.23%</span><span hidden>32.73%</span><i style="--amount:3.23025%;--seat:32.72578333333333%" aria-hidden="true"></i></td><td><span>0.216%</span><span hidden>26.45%</span><i style="--amount:0.21623%;--seat:26.453901666666667%" aria-hidden="true"></i></td><td class="bluff"><span>0.071%</span><span hidden>17.38%</span><i style="--amount:0.07059%;--seat:17.37836666666667%" aria-hidden="true"></i></td></tr>
+        <tr><th scope="row" data-ja="ツーペア">Two pair</th><td><span>30.52%</span><span hidden>23.50%</span><i style="--amount:30.52316%;--seat:23.49916%" aria-hidden="true"></i></td><td class="bluff"><span>17.07%</span><span hidden>34.24%</span><i style="--amount:17.07445%;--seat:34.23639333333333%" aria-hidden="true"></i></td><td><span>10.29%</span><span hidden>36.84%</span><i style="--amount:10.2871%;--seat:36.83589666666666%" aria-hidden="true"></i></td><td class="bluff"><span>3.31%</span><span hidden>34.36%</span><i style="--amount:3.30925%;--seat:34.364446666666666%" aria-hidden="true"></i></td></tr>
+        <tr><th scope="row" data-ja="スリーカード">Three of a kind</th><td><span>13.90%</span><span hidden>4.83%</span><i style="--amount:13.90307%;--seat:4.833406666666667%" aria-hidden="true"></i></td><td class="bluff"><span>23.33%</span><span hidden>10.14%</span><i style="--amount:23.32915%;--seat:10.140988333333333%" aria-hidden="true"></i></td><td><span>11.26%</span><span hidden>8.79%</span><i style="--amount:11.25501%;--seat:8.78545%" aria-hidden="true"></i></td><td class="bluff"><span>16.25%</span><span hidden>15.54%</span><i style="--amount:16.25254%;--seat:15.537301666666666%" aria-hidden="true"></i></td></tr>
+        <tr><th scope="row" data-ja="ストレート">Straight</th><td><span>16.58%</span><span hidden>4.62%</span><i style="--amount:16.58453%;--seat:4.616931666666667%" aria-hidden="true"></i></td><td class="bluff"><span>11.68%</span><span hidden>4.01%</span><i style="--amount:11.68461%;--seat:4.013115%" aria-hidden="true"></i></td><td><span>26.50%</span><span hidden>11.28%</span><i style="--amount:26.50141%;--seat:11.278705%" aria-hidden="true"></i></td><td class="bluff"><span>17.28%</span><span hidden>8.80%</span><i style="--amount:17.27751%;--seat:8.804%" aria-hidden="true"></i></td></tr>
+        <tr><th scope="row" data-ja="フラッシュ">Flush</th><td><span>10.82%</span><span hidden>3.02%</span><i style="--amount:10.82372%;--seat:3.0242383333333334%" aria-hidden="true"></i></td><td class="bluff"><span>10.40%</span><span hidden>3.68%</span><i style="--amount:10.40092%;--seat:3.6754116666666667%" aria-hidden="true"></i></td><td><span>21.00%</span><span hidden>6.74%</span><i style="--amount:20.998%;--seat:6.735666666666667%" aria-hidden="true"></i></td><td class="bluff"><span>17.93%</span><span hidden>7.59%</span><i style="--amount:17.92578%;--seat:7.587375%" aria-hidden="true"></i></td></tr>
+        <tr><th scope="row" data-ja="フルハウス">Full house</th><td><span>10.93%</span><span hidden>2.60%</span><i style="--amount:10.92771%;--seat:2.5953166666666667%" aria-hidden="true"></i></td><td class="bluff"><span>27.31%</span><span hidden>8.62%</span><i style="--amount:27.31042%;--seat:8.623306666666666%" aria-hidden="true"></i></td><td><span>27.34%</span><span hidden>6.35%</span><i style="--amount:27.33697%;--seat:6.351391666666666%" aria-hidden="true"></i></td><td class="bluff"><span>33.02%</span><span hidden>13.57%</span><i style="--amount:33.0181%;--seat:13.571925%" aria-hidden="true"></i></td></tr>
+        <tr><th scope="row" data-ja="フォーカード">Four of a kind</th><td><span>0.888%</span><span hidden>0.168%</span><i style="--amount:0.8884%;--seat:0.16795833333333332%" aria-hidden="true"></i></td><td class="bluff"><span>6.59%</span><span hidden>1.27%</span><i style="--amount:6.5879%;--seat:1.269155%" aria-hidden="true"></i></td><td><span>2.87%</span><span hidden>0.481%</span><i style="--amount:2.86977%;--seat:0.4809083333333333%" aria-hidden="true"></i></td><td class="bluff"><span>11.32%</span><span hidden>2.16%</span><i style="--amount:11.31896%;--seat:2.1582033333333333%" aria-hidden="true"></i></td></tr>
+        <tr><th scope="row" data-ja="ストレートフラッシュ">Straight flush</th><td><span>0.156%</span><span hidden>0.028%</span><i style="--amount:0.15603%;--seat:0.027758333333333333%" aria-hidden="true"></i></td><td class="bluff"><span>0.188%</span><span hidden>0.033%</span><i style="--amount:0.18779%;--seat:0.03315666666666667%" aria-hidden="true"></i></td><td><span>0.479%</span><span hidden>0.080%</span><i style="--amount:0.47855%;--seat:0.08003833333333334%" aria-hidden="true"></i></td><td class="bluff"><span>0.500%</span><span hidden>0.085%</span><i style="--amount:0.50006%;--seat:0.085075%" aria-hidden="true"></i></td></tr>
+        <tr><th scope="row" data-ja="ロイヤルフラッシュ">Royal flush</th><td><span>0.019%</span><span hidden>0.003%</span><i style="--amount:0.0191%;--seat:0.0033833333333333332%" aria-hidden="true"></i></td><td class="bluff"><span>0.038%</span><span hidden>0.007%</span><i style="--amount:0.03795%;--seat:0.006536666666666666%" aria-hidden="true"></i></td><td><span>0.057%</span><span hidden>0.009%</span><i style="--amount:0.05696%;--seat:0.009493333333333333%" aria-hidden="true"></i></td><td class="bluff"><span>0.104%</span><span hidden>0.017%</span><i style="--amount:0.10375%;--seat:0.01738666666666667%" aria-hidden="true"></i></td></tr>
+        <tr><th scope="row" data-ja="ファイブカード">Five of a kind</th><td><span>0%</span><span hidden>0%</span><i style="--amount:0%;--seat:0%" aria-hidden="true"></i></td><td class="bluff"><span>0.156%</span><span hidden>0.027%</span><i style="--amount:0.15646%;--seat:0.027223333333333332%" aria-hidden="true"></i></td><td><span>0%</span><span hidden>0%</span><i style="--amount:0%;--seat:0%" aria-hidden="true"></i></td><td class="bluff"><span>0.223%</span><span hidden>0.038%</span><i style="--amount:0.22346%;--seat:0.03758333333333334%" aria-hidden="true"></i></td></tr>
+        </tbody>
+      </table>
+      <p class="fine" data-ja="ロイヤルフラッシュは別集計。ボードにAが3枚、手札に通常のAと追加デッキのAがあればファイブカードになります。">Royal flushes are counted separately. Five aces can come from three on the board, one regular ace and one from the second deck.</p>
+      <details id="totals">
+        <summary data-ja="テーブル全体の強い役の出現率">Strong hands at the table</summary>
+        <table class="odds">
       <thead><tr><th scope="col" data-ja="テーブルでの結果">Table outcome</th><th scope="col">NLHE</th><th scope="col">Bluff NLHE</th><th scope="col">PLO</th><th scope="col">Bluff PLO</th></tr></thead>
       <tbody>
         <tr><th scope="row" data-ja="2人以上がストレート以上">Two or more players with a straight or better</th><td><span>14.4%</span><i style="--amount:14.40645%" aria-hidden="true"></i></td><td class="bluff"><span>28.8%</span><i style="--amount:28.84718%" aria-hidden="true"></i></td><td><span>45.5%</span><i style="--amount:45.46385%" aria-hidden="true"></i></td><td class="bluff"><span>57.9%</span><i style="--amount:57.88461%" aria-hidden="true"></i></td></tr>
         <tr><th scope="row" data-ja="最強の手がフルハウス以上">Best hand is a full house or better</th><td><span>12.0%</span><i style="--amount:11.99124%" aria-hidden="true"></i></td><td class="bluff"><span>34.3%</span><i style="--amount:34.28052%" aria-hidden="true"></i></td><td><span>30.7%</span><i style="--amount:30.74225%" aria-hidden="true"></i></td><td class="bluff"><span>45.2%</span><i style="--amount:45.16433%" aria-hidden="true"></i></td></tr>
         <tr><th scope="row" data-ja="最強の手がフォーカード以上">Best hand is quads or better</th><td><span>1.1%</span><i style="--amount:1.06353%" aria-hidden="true"></i></td><td class="bluff"><span>7.0%</span><i style="--amount:6.9701%" aria-hidden="true"></i></td><td><span>3.4%</span><i style="--amount:3.40528%" aria-hidden="true"></i></td><td class="bluff"><span>12.1%</span><i style="--amount:12.14623%" aria-hidden="true"></i></td></tr>
-        <tr><th scope="row" data-ja="ファイブカード">Five of a kind</th><td><span>0.000%</span></td><td class="bluff"><span>0.156%</span></td><td><span>0.000%</span></td><td class="bluff"><span>0.223%</span></td></tr>
-      </tbody>
-    </table>
-    <p class="fine" data-ja="例　ボードのAが3枚、手札に通常のAと追加デッキのAがあればファイブカードが成立します。実戦ではフォールドやチャレンジで結果が変わります。">Five aces can come from three on the board, one regular ace and one from the second deck. Folds and challenges can change the outcome.</p>
-    <section class="economics">
-      <h2 data-ja="1テーブルのレーキ収入試算">What could one table earn?</h2>
-      <p class="fine" data-ja="6人・$1/$2の仮定。通常・追加デッキの両形式で同じ料率を適用します。総レーキは費用控除前で、実績や利益ではありません。">Illustrative six-seat $1/$2 cash game. Both formats use the same benchmark fees. Figures are gross rake before costs, with no measured revenue uplift assumed.</p>
-      <div class="settings">
-        <label><span data-ja="営業形態">Setting</span><select id="venue"><option value="live" data-ja="カジノ">Casino</option><option value="online" data-ja="オンライン">Online</option></select></label>
-        <label><span data-ja="通常の配牌数 / 時">Standard hands/h</span><input type="number" id="speed" min="1" max="300" value="30"></label>
-        <label><span data-ja="徴収対象の割合 %">Raked hands %</span><input type="number" min="0" max="100" value="75" id="eligible"></label>
-        <label><span data-ja="新形式の速度変化 %">Bluff pace Δ %</span><input type="number" id="pace" min="-100" max="100" value="0"></label>
-        <label><span data-ja="新形式のポット分布">Bluff pot mix</span><select id="mix"><option value="base" data-ja="同じ">Same</option><option value="high" data-ja="大きめ">Larger</option><option value="low" data-ja="小さめ">Smaller</option></select></label>
-      </div>
-      <div id="money" aria-live="polite"></div>
-      <p id="threshold" class="fine"></p>
-      <p class="fine" id="explain"></p>
-      <p class="fine" data-ja="1時間の総レーキ ＝ 配牌数 × 徴収対象の割合 × ポットごとに上限を適用した平均レーキ。月間は稼働300時間を想定。上限に達するとポットが増えても収入は変わりません。">Hourly gross = hands dealt × eligible share × average capped rake per eligible pot. A month assumes 300 active table hours. Above the cap, larger pots add no rake.</p>
+      </tbody></table>
+      </details>
     </section>
     <details id="method">
       <summary data-ja="シミュレーション方法・前提">Simulation method and limits</summary>
       <p data-ja="各比較で通常デッキの手札とボードを共通にし、追加カードは独立した52枚から配布。フロップで最も強い役を作る2枚を残し、Bluff PLOでは残りからさらに2枚を同様に選択。同点は配布順で決定。">Each pair shares the same regular cards and board. Extra cards come from an independent shuffled 52-card pack. Keep the pair making the strongest five-card flop hand. In Bluff PLO repeat with the remaining cards. Break ties by deal order.</p>
       <p data-ja="通常のNLHEは手札0～2枚、Bluff NLHEは1～2枚、両PLOは必ず2枚を使用。賭け、フォールド、チャレンジは除外。楽しさや収益への効果は、実際の再参加率、配牌速度、ポット分布で検証が必要です。">NLHE uses zero to two hole cards, Bluff NLHE one or two, and both PLO games exactly two. The model excludes bets, folds and challenges. A player trial should measure replay rate, pace and pot sizes before drawing conclusions about enjoyment or revenue.</p>
-      <a href="poker-results.csv" download data-ja="集計結果をダウンロード（CSV）">Download simulation counts (CSV)</a>
+      <a href="hand-ranks.csv" download data-ja="全役の集計（CSV）">All hand counts (CSV)</a> · <a href="poker-results.csv" download data-ja="テーブル集計（CSV）">Original table counts (CSV)</a>
     </details>
-    <footer><span data-ja="参考料率　2026年12月15日確認">Rake benchmarks checked 15 Dec 2026</span> · <a href="https://www.redhawkcasino.com/wp-content/uploads/2026/03/RH-Poker-Room-2026-Rules-web-11x17-1.pdf" target="_blank" rel="noopener">Red Hawk Casino ↗</a> · <a href="https://www.pokerstars.com/poker/room/rake/" target="_blank" rel="noopener">PokerStars ↗</a></footer>
+    <details id="sources">
+      <summary data-ja="ポットとレーキの計算方法">How the pot and rake estimates work</summary>
+      <p data-ja="RakeAtPokerのPokerStars（6人、$1/$2）の実測値。NLHEは1,848,520回でフロップ到達率48.61%、1回あたりレーキ$0.73。PLOは584,820回で72.42%、$1.26。ライブ卓の実測値ではありません。">RakeAtPoker reports 1,848,520 PokerStars NLHE hands (48.61% saw the flop, $0.73 rake per deal) and 584,820 PLO hands (72.42%, $1.26). Select six players and $1/$2 in the sources below. Casino figures use these online games as proxies.</p>
+      <p data-ja="フロップ前の終了時は平均$5と仮定。各ゲームでフロップ以降のポットを4万回生成し、実測の平均ポットとレーキに合わせました（$4を加えた対数正規分布、最大$1,200）。別レートではBBに比例して調整。両形式に同じポットを用い、新形式では6人分のアンティを加算します。">The model assumes an average $5 pot when a deal ends preflop. For each game, 40,000 simulated flop pots follow a lognormal distribution plus $4, capped at $1,200. The model fits both the reported average pot and rake per deal. Pots scale with the big blind. Bluff uses the same draws plus six antes.</p>
+      <p data-ja="対象ポットごとに料率と上限を適用し、平均レーキに徴収対象の割合と時間あたりの配牌数を掛けます。徴収割合の変更は売上だけに反映。カジノは$9超、オンラインはフロップ到達が条件。端数処理・経費・特別徴収を除く試算です。">For each eligible pot, take the smaller of the percentage fee and the cap. Multiply the average fee by the raked share and hands per hour. Overriding the share changes revenue only. Both models assume a flop, and the casino model excludes pots of $9 or less. Estimates exclude chip rounding, special drops and costs.</p>
+      <p data-ja="弱い手でもチャレンジで勝てるため参加率が上がる可能性があります。実地テストでは参加率、フロップ到達率、配牌速度と時間あたりのレーキを比較します。">A challenge gives a weaker hand another way to win. To test whether players stay in more often, compare voluntary preflop participation, flop frequency, deals per hour and hourly rake in a live trial.</p>
+    </details>
+    <footer><span data-ja="データ・料率　2026年12月15日確認">Sources checked 15 Dec 2026</span> · <a href="https://www.rakeatpoker.com/averagepot.php" data-ja="平均ポット">Average pots</a> · <a href="https://www.rakeatpoker.com/streets.php" data-ja="フロップ率">Flop rates</a> · <a href="https://www.rakeatpoker.com/rakestake.php" data-ja="レーキ">Rake per deal</a> · <a href="https://www.redhawkcasino.com/wp-content/uploads/2026/03/RH-Poker-Room-2026-Rules-web-11x17-1.pdf" target="_blank" rel="noopener">Red Hawk Casino ↗</a> · <a href="https://www.pokerstars.com/poker/room/rake/" target="_blank" rel="noopener">PokerStars ↗</a></footer>
   </main>
 </body>
 </html>
