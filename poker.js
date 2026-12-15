@@ -28,7 +28,7 @@ function scenario(game,ante,live,bb,rate,cap,override) {
   const share=override ?? game.flop*count/game.pots.length;
   if (!count && share>0) return null;
   const hourly=(count ? fees/count : 0)*share*(live?30:80);
-  return {start:1.5*bb+ante, mean:game.mean*bb/2+ante, share, hourly, month:hourly*300};
+  return {start:1.5*bb+ante, mean:game.mean*bb/2+ante, hourly, month:hourly*300};
 }
 
 const el=id=>document.getElementById(id);
@@ -58,7 +58,7 @@ function render(){
   el('terms').textContent=(jp?'毎時':'')+(live?30:80)+(jp?'ハンド、月間300時間稼働を仮定。経費控除前の試算。':' hands/hour · 300 hours/month · Gross estimates before costs. ')+(live?(jp?'$9超のポットが対象。':'Casino pots must exceed $9.'):(jp?'フロップ前は徴収なし。':'No flop, no rake.'));
   results.forEach((v,i)=>{
     const delta=v.hourly-results[i-i%2].hourly;
-    const values=[usd(v.start),money(v.mean),(100*v.share).toFixed(2)+'%',money(v.hourly),i%2?(delta>0?'+':'')+money(delta):'—',money(v.month,0)];
+    const values=[usd(v.start),money(v.mean),money(v.hourly),i%2?(delta>0?'+':'')+money(delta):'—',money(v.month,0)];
     values.forEach((text,row)=>el('revenue').tBodies[0].rows[row].cells[i+1].textContent=text);
   });
 }

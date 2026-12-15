@@ -115,9 +115,9 @@ th { color:#aaa; font-size:.78rem }
 .settings input { font-size:1rem; width:100%; height:42px; color:white; padding:7px 10px }
 .settings input::placeholder { color:#bdbdbd; opacity:1 }
 #warning { margin-top:12px; color:white }
-#revenue tr:nth-child(4) { background:var(--panel) }
-#revenue tr:nth-child(4) :is(td,th) { font-size:1rem; color:white; font-weight:bold }
-#revenue tr:nth-child(4) th { padding-left:6px }
+#revenue .hourly { background:var(--panel) }
+#revenue .hourly :is(td,th) { font-size:1rem; color:white; font-weight:bold }
+#revenue .hourly th { padding-left:6px }
 #revenue :is(td,th) { padding-block:9px }
 #ranks :is(td,th) { padding-block:7px }
 #ranks { border-collapse:separate; border-spacing:3px; margin-top:5px }
@@ -145,7 +145,7 @@ th { color:#aaa; font-size:.78rem }
   .figures div:last-child { grid-column:1/-1 }
   .figures div { padding:11px }
   .odds th:first-child { width:26% }
-  #deck .odds :is(th,td),#revenue tr:nth-child(4) :is(td,th) { font-size:clamp(.6rem,2.78vw,.85rem); padding:8px 2px }
+  #deck .odds :is(th,td),#revenue .hourly :is(td,th) { font-size:clamp(.6rem,2.78vw,.85rem); padding:8px 2px }
   .lead,#stakes { font-size:.94rem }
   .tabs button { padding:8px 10px; min-height:42px }
   #deck { width:93% }
@@ -163,7 +163,7 @@ th { color:#aaa; font-size:.78rem }
   #deck .figures div { padding:6px; grid-column:auto }
   #deck :is(p,input,footer,footer a,label,.tabs button,#stakes) { font-size:10.5px; line-height:1.35; margin-top:4px }
   #deck table { margin:5px 0 }
-  #deck .odds :is(td,th),#deck #revenue tr:nth-child(4) :is(td,th) { font-size:11px; padding:3px 4px; line-height:1.3 }
+  #deck .odds :is(td,th),#deck #revenue .hourly :is(td,th) { font-size:11px; padding:3px 4px; line-height:1.3 }
   #deck section { margin-top:9px; padding-top:7px }
   #deck input,.tabs button { appearance:none; padding:1px 4px; min-height:0; height:21px; margin:0 }
   .settings label { gap:2px }
