@@ -6,6 +6,8 @@
   <title data-ja="ECシミュレーターのアーキテクチャ">E-commerce Simulator — Architecture</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="projects.css">
+  <link rel="stylesheet" href="architecture.css?v=7">
+  <script defer src="architecture.js?v=7"></script>
   <script src="script.js?v=5" defer></script>
   
 </head>
@@ -14,33 +16,94 @@
     <a data-local href="./#projects" data-ja="← 開発事例">← Projects</a>
     <button class="language" hidden lang="ja">日本語</button>
   </header>
-  <main class="flow">
+  <main class="architecture">
     <div class="kicker" data-ja="アーキテクチャ">Architecture</div>
     <h1 data-ja="ECシミュレーター">E-commerce Simulator</h1>
     <p class="subtitle" data-ja="注文イベントから日次売上レポートまで">From an order event to a daily sales report</p>
-    <ol>
-      <li>
+    <figure class="system" data-edges="ab bc cf fe ed dg gh hi">
+      <svg class="wires" aria-hidden="true"><defs><marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 0 8 1.7 4Z" fill="#303944"/></marker></defs><g></g></svg>
+      <section class="layer">
+        <h2 data-ja="イベントストリーム">Event stream</h2>
+        <div class="part" id="part-a" style="--col:1">
+          <div class="brand"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="assets/technology.svg?v=7#python"/></svg><span>Python · JSON</span></div>
+          <h3 data-ja="注文シミュレーター">Order simulator</h3>
+          <p data-ja="注文、出荷、キャンセル、返金のイベントを生成。">Generate orders, shipments, cancellations and refunds.</p>
+        </div>
+        <div class="part" id="part-b" style="--col:2">
+          <div class="brand"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="assets/technology.svg?v=7#apachekafka"/></svg><span>Apache Kafka</span></div>
+          <h3 data-ja="イベントトピック">Event topics</h3>
+          <p data-ja="6つのトピックにイベントを送信し、再読み込みに対応。">Publish events to six topics for replay.</p>
+        </div>
+        <div class="part" id="part-c" style="--col:3">
+          <div class="brand"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="assets/technology.svg?v=7#apachespark"/></svg><span>Spark Structured Streaming</span></div>
+          <h3 data-ja="ストリーム取り込み">Stream ingestion</h3>
+          <p data-ja="イベントを読み、Kafkaの読み取り位置を保存。">Read events and checkpoint Kafka offsets.</p>
+        </div>
+      </section>
+      <section class="layer">
+        <h2 data-ja="Delta Lake">Delta Lake</h2>
+        <div class="part" id="part-f" style="--col:3">
+          <div class="brand"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="assets/technology.svg?v=7#database"/></svg><span>Delta Lake · Append</span></div>
+          <h3 data-ja="ブロンズ層のイベント履歴">Bronze event log</h3>
+          <p data-ja="元のイベントを追記し、変更履歴を保持。">Preserve original events and track changes.</p>
+        </div>
+        <div class="part" id="part-e" style="--col:2">
+          <div class="brand"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="assets/technology.svg?v=7#apachespark"/></svg><span>PySpark · MERGE</span></div>
+          <h3 data-ja="シルバー層の業務テーブル">Silver business tables</h3>
+          <p data-ja="更新を検証し、キー単位で8つのテーブルに反映。">Validate revisions and merge by key into eight tables.</p>
+        </div>
+        <div class="part" id="part-d" style="--col:1">
+          <div class="brand"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="assets/technology.svg?v=7#dbt"/></svg><span>dbt-spark · SQL</span></div>
+          <h3 data-ja="ゴールド層の集計モデル">Gold reporting models</h3>
+          <p data-ja="5つのディメンションと6つのファクトテーブルを構築。">Build five dimensions and six fact tables.</p>
+        </div>
+      </section>
+      <section class="layer">
+        <h2 data-ja="レポート">Reporting</h2>
+        <div class="part" id="part-g" style="--col:1">
+          <div class="brand"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="assets/technology.svg?v=7#dbt"/></svg><span>dbt · SQL</span></div>
+          <h3 data-ja="7つのデータマート">Seven data marts</h3>
+          <p data-ja="売上、返品、配送の指標を集計。">Aggregate sales, returns and delivery metrics.</p>
+        </div>
+        <div class="part" id="part-h" style="--col:2">
+          <div class="brand"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="assets/technology.svg?v=7#duckdb"/></svg><span>DuckDB</span></div>
+          <h3 data-ja="集計スナップショット">Reporting snapshot</h3>
+          <p data-ja="更新処理でレポート用テーブルをローカルに複製。">Refresh a local copy of the reporting tables on demand.</p>
+        </div>
+        <div class="part" id="part-i" style="--col:3">
+          <div class="brand"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="assets/technology.svg?v=7#streamlit"/></svg><span>Streamlit</span></div>
+          <h3 data-ja="分析画面">Analytics explorer</h3>
+          <p data-ja="日別売上と注文の処理状況を確認。">Explore daily revenue and order fulfilment.</p>
+        </div>
+      </section>
+    </figure>
+    <p class="insight" data-ja="KafkaとSparkでイベントを取り込み、dbtでDelta Lake上の集計テーブルを構築します。Streamlitは手動更新したDuckDBのデータを参照します。">Kafka and Spark capture order events. dbt builds reporting tables in Delta Lake. Streamlit reads the latest DuckDB snapshot, which refreshes on demand.</p>
+    <div class="extras">
+      <details>
+        <summary data-ja="処理の詳細">How it works</summary>
+      <div class="note">
         <div class="stage"><h2 data-ja="注文と出荷をシミュレーション">Simulate checkout and fulfilment</h2><span>Python · JSON · Kafka</span></div>
         <p data-ja="注文、明細、倉庫作業、出荷、キャンセル、返金を模擬し、JSON形式のイベントをKafkaのトピックに送信します。">The generator publishes orders, items, warehouse activity, shipments, cancellations and refunds as JSON events to Kafka topics.</p>
-      </li>
-      <li>
+      </div>
+      <div class="note">
         <div class="stage"><h2 data-ja="元のイベントを保存">Keep the original events</h2><span>Spark · Delta Lake</span></div>
         <p data-ja="SparkがKafkaからイベントを読み、Bronze層に追記します。チェックポイントに読み込み位置を記録します。">Spark reads Kafka events into append-only Bronze tables. Checkpoints record how far ingestion has progressed.</p>
-      </li>
-      <li>
+      </div>
+      <div class="note">
         <div class="stage"><h2 data-ja="8つの業務テーブルに整理">Build eight business tables</h2><span>PySpark · Delta Lake</span></div>
         <p data-ja="Silver層でイベントを検証し、キーに基づいて変更を反映します。1注文に複数の商品を持たせるため、注文と明細を別々に管理します。">Silver processing validates events and merges changes by key. Orders and line items stay separate so one basket can contain many products.</p>
-      </li>
-      <li>
+      </div>
+      <div class="note">
         <div class="stage"><h2 data-ja="レポート用の指標を集計">Calculate reporting metrics</h2><span>dbt-spark · SQL · Delta Lake</span></div>
         <p data-ja="ステージングビューから中間集計を作ります。Gold層では注文を顧客・日付・倉庫と結び付け、7つのデータマートで集計します。">Staging views feed intermediate calculations. Gold dimensions and facts connect orders to customers, dates and warehouses. Seven marts aggregate the results.</p>
-      </li>
-      <li>
+      </div>
+      <div class="note">
         <div class="stage"><h2 data-ja="集計結果を確認">Inspect a reporting snapshot</h2><span>DuckDB · Streamlit</span></div>
         <p data-ja="更新処理を実行して集計データをDuckDBに保存します。Streamlitはその時点のデータを読み、売上・返品・配送実績を表示します。">An explicit refresh copies the reporting data into a DuckDB snapshot. Streamlit reads that snapshot to explore sales, returns and delivery performance.</p>
-      </li>
-    </ol>
-    <a data-local href="schema.html" data-ja="50テーブルの関連図を見る →">Explore all 50 tables →</a>
+      </div>
+      </details>
+      <a data-local href="schema.html" data-ja="50テーブルの関連図を見る →">Explore all 50 tables →</a>
+    </div>
   </main>
 </body>
 </html>
