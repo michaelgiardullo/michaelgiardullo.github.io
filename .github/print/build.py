@@ -37,7 +37,8 @@ def render(browser, lang):
     page.add_style_tag(path=HERE / "print.css")
     urls = page.evaluate((HERE / "layout.js").read_text())
     codes = {url: matrix(url) for url in set(urls)}
-    page.evaluate((HERE / "finish.js").read_text(), codes)
+    sizes = page.evaluate((HERE / "finish.js").read_text(), codes)
+    print(f"{lang}: type sizes in points {sizes}")
     output = ROOT / f"Michael-Giardullo-{lang.upper()}.pdf"
     page.pdf(path=output, print_background=True, prefer_css_page_size=True,
              display_header_footer=False, tagged=True)
