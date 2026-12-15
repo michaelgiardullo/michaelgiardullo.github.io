@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title data-ja="New Poker Variation — 比較分析">New Poker Variation — Analytics</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="projects.css?v=8">
+  <link rel="stylesheet" href="projects.css?v=9">
   <script src="script.js?v=5" defer></script>
-  <script defer src="poker.js?v=8"></script>
+  <script defer src="poker.js?v=9"></script>
 </head>
 <body>
   <header>
@@ -23,9 +23,40 @@
       <div><strong>45.2%</strong><p data-ja="Bluff PLOで最強の手がフルハウス以上になる割合。通常のPLOは30.7%。">Share of Bluff PLO deals with a full house or better, up from 30.7% in PLO.</p></div>
       <div><strong data-ja="約448回に1回">1 in 448</strong><p data-ja="Bluff PLOでファイブカードが出る頻度。Bluff NLHEでは約639回に1回。">Five of a kind in Bluff PLO. In Bluff NLHE it’s about 1 in 639 deals.</p></div>
     </div>
+    <section id="skill" aria-label="Why play Bluff poker?" data-ja-label="Bluffポーカーの魅力">
+      <div class="pitch">
+        <div>
+          <div class="kicker" data-ja="リバーの読み合い">The river challenge</div>
+          <h2 data-ja="読みでフルハウスを倒す。">A read can beat a full house.</h2>
+          <p data-ja="相手は通常のカードだけを残したと思いますか？ 追加カードを残したあなたは、リバーのベット前に「すべて通常」と宣言できます。正解なら相手が、外せば自分がフォールドします。">Say your opponent has a full house. You kept a second-deck card. Think they kept none? Call “all regular” before river betting. Get it right and they fold. Get it wrong and you fold.</p>
+        </div>
+        <div>
+          <div class="kicker" data-ja="フロップの選択">The flop decision</div>
+          <h2 data-ja="強い手を残すか、挑戦権を残すか。">Keep the pair or keep the right to challenge?</h2>
+          <p data-ja="Bluff NLHEでは4枚から2枚を残す選択が6通り。Bluff PLOでは6枚から4枚を残す選択が15通り。通常のカードだけで強い手を作ると、自分から挑めず、相手に見抜かれるリスクもあります。">There are six ways to keep two cards in Bluff NLHE and 15 ways to keep four in Bluff PLO. Keeping only regular cards may give you the best hand now, but you give up the chance to challenge on the river.</p>
+        </div>
+      </div>
+      <h2 data-ja="選択と読みでどこまで変わるか">How much do your decisions matter?</h2>
+      <table class="odds" id="edge">
+        <thead><tr><th scope="col" data-ja="6人卓・各100万回">1 million six-seat deals each</th><th scope="col">Bluff NLHE</th><th scope="col">Bluff PLO</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" data-ja="ランダムに捨てた場合のポット獲得率">Pot share with random discards</th><td>8.76%</td><td>12.39%</td></tr>
+          <tr><th scope="row" data-ja="フロップの役で選んだ場合のポット獲得率">Pot share using flop strength</th><td>16.68%</td><td>16.70%</td></tr>
+          <tr><th scope="row" data-ja="リバーまで見えた場合の理論上限">Discard ceiling with perfect hindsight</th><td>26.43%</td><td>23.00%</td></tr>
+          <tr><th scope="row" data-ja="1回の挑戦で単独逆転できた配牌の割合">Deals a single correct read could overturn</th><td class="bluff">14.99%</td><td class="bluff">21.20%</td></tr>
+        </tbody>
+      </table>
+      <p class="fine" data-ja="上3行は同じ席の取り分を比較したものです。理論上限は残りのボードが見える場合の参考値です。最下行は全員の手札が見えたと仮定した場合の逆転機会で、実際の成功率ではありません。">The first three rows measure one seat’s share of the pot. The ceiling assumes you can see the turn and river. The last row counts opportunities anywhere at the table with perfect information. Real players have to make the read.</p>
+      <details id="experiment">
+        <summary data-ja="スキルの比較方法と限界">How the skill tests work</summary>
+        <p data-ja="全6人が同じ額を出したと仮定し、引き分けは均等に分割。ベットと通常のフォールドは除外しました。5人はフロップで最強の役を作る2枚を残し、PLOでは残る4枚から同じ方法でもう2枚を残します。1人だけ全組み合わせの平均、同じ選択法、リバーまで知った上での最善の選択を比較。チャレンジを除いたこの条件での上限であり、実戦の勝率や通常のポーカーとのスキル差は示しません。">Discard test · Five opponents keep the pair that makes the strongest flop hand, then repeat for the second pair in PLO. On identical deals, one seat tries every legal discard. We compare the average, the flop rule and the best choice in hindsight. All six reach showdown, ties split the pot and nobody challenges. This bounds the discard decision against fixed opponents. It cannot establish which game has the higher overall skill ceiling.</p>
+        <p data-ja="読みのテストでは全員がフロップの役で選択。単独首位に対し、追加カードを残した下位の誰かがClassicルールで1回だけ正しく挑戦し、単独勝利できるかを判定。通常カードだけなら首位が降り、それ以外は双方の追加カードを無効化。残りの4人も比較に含め、全配牌を分母として各回を1回だけ数えます。">Read test · All six use the flop rule. Against a sole leader, we check whether any trailing player holding a second-deck card could win outright with one correct Classic challenge. An all-regular leader folds. Otherwise a burn removes both players’ second-deck cards. The challenger must still beat the four untouched hands. We count each deal once at most, including ties in the denominator. No betting is simulated.</p>
+        <a href="skill-results.csv" download data-ja="シミュレーション結果をダウンロード（CSV）">Download skill test results (CSV)</a>
+      </details>
+    </section>
     <section id="operator">
       <div class="split">
-        <h2 data-ja="1テーブルの総レーキ収入">Gross rake per table</h2>
+        <h2 data-ja="1テーブルの総収入">Gross revenue per table</h2>
         <div class="tabs">
           <button id="live" type="button" data-ja="カジノ" aria-pressed="true">Casino</button>
           <button id="online" type="button" data-ja="オンライン" aria-pressed="false">Online</button>
@@ -40,21 +71,28 @@
         <label><span data-ja="徴収対象の割合（%）">Pots raked (%)</span><input id="share" type="number" min="0" max="100" step="any" placeholder="By game" aria-describedby="help"></label>
       </div>
       <p id="help" class="fine" data-ja="徴収割合を入力すると全形式に適用します。空欄ではゲームごとの推定値を使います。">Enter a percentage for all four games or leave it blank for game-specific estimates.</p>
+      <label id="fold-rule"><input type="checkbox" id="collect" checked>
+        <span data-ja="新ルール案　フロップ前に1人を残して全員が降りたら、カジノが6人分のアンティを受け取る。">Proposed rule · The casino keeps all six antes if everyone but one player folds before the flop.</span>
+      </label>
       <div id="estimate" aria-live="polite">
         <p id="warning" hidden data-ja="入力値を確認してください。">Check the input values.</p>
         <table id="revenue" class="odds">
           <thead><tr><th scope="col" data-ja="6人テーブル">Six seats</th><th scope="col">NLHE</th><th scope="col">Bluff NLHE</th><th scope="col">PLO</th><th scope="col">Bluff PLO</th></tr></thead>
           <tbody><tr><th scope="row" data-ja="開始時のポット">Starting pot</th><td></td><td class="bluff"></td><td></td><td class="bluff"></td></tr>
           <tr><th scope="row" data-ja="平均ポット">Average pot</th><td></td><td class="bluff"></td><td></td><td class="bluff"></td></tr>
-          <tr class="hourly"><th scope="row" data-ja="レーキ / 時">Rake / hour</th><td></td><td class="bluff"></td><td></td><td class="bluff"></td></tr>
-          <tr><th scope="row" data-ja="増収 / 時">Extra / hour</th><td></td><td class="bluff"></td><td></td><td class="bluff"></td></tr>
-          <tr><th scope="row" data-ja="レーキ / 月">Rake / month</th><td></td><td class="bluff"></td><td></td><td class="bluff"></td></tr></tbody>
+          <tr class="rake"><th scope="row" data-ja="レーキ / 時">Rake / hour</th><td></td><td class="bluff"></td><td></td><td class="bluff"></td></tr>
+          <tr class="preflop"><th scope="row" data-ja="アンティ収入 / 時">Preflop antes / hour</th><td></td><td class="bluff"></td><td></td><td class="bluff"></td></tr>
+          <tr class="perhand"><th scope="row" data-ja="総収入 / ハンド">Total / hand</th><td></td><td class="bluff"></td><td></td><td class="bluff"></td></tr>
+          <tr class="hourly"><th scope="row" data-ja="総収入 / 時">Total / hour</th><td></td><td class="bluff"></td><td></td><td class="bluff"></td></tr>
+          <tr class="extra"><th scope="row" data-ja="増収 / 時">Extra / hour</th><td></td><td class="bluff"></td><td></td><td class="bluff"></td></tr>
+          <tr class="monthly"><th scope="row" data-ja="総収入 / 月">Total / month</th><td></td><td class="bluff"></td><td></td><td class="bluff"></td></tr></tbody>
         </table>
+        <p id="fold-note" class="fine"></p>
         <p id="terms" class="fine"></p>
       </div>
       <p class="fine" data-ja="PokerStarsの6人卓（$1/$2）の平均はNLHEが$30.30、PLOが$55.17。両試算はこの実測値を基に、ベットやフォールドの頻度を変えずにアンティのみを加算。上限に達したポットのレーキは増えません。">PokerStars six-handed $1/$2 averages were $30.30 in NLHE and $55.17 in PLO. Both projections use those online figures. Bluff adds only the antes, with betting and folds unchanged. Pots already at the cap earn no extra rake.</p>
     </section>
-    <section class="ranks">
+    <section class="ranks" id="river">
       <div class="split">
         <h2 data-ja="リバーでの役の分布">Every hand at the river</h2>
         <div class="tabs">
@@ -63,12 +101,20 @@
         </div>
       </div>
       <p class="fine" id="scope" data-ja="各形式1,000万回のシミュレーション。全6人がリバーまで残り、チャレンジ前の最強の手を1回ずつ集計。">Best hand among six players in 10 million simulated deals per format, before any river challenges. Nobody folds.</p>
-      <div class="heat-key" id="heat-key" aria-live="polite">
+      <div class="scale-controls">
+        <div class="tabs" id="scale-tabs" role="group" aria-label="Heatmap scale" data-ja-label="色の比較範囲">
+          <button type="button" id="all-scale" aria-pressed="true" data-ja="表全体">All values</button>
+          <button type="button" id="hand-scale" aria-pressed="false" data-ja="役ごと">Per hand</button>
+          <button type="button" id="game-scale" aria-pressed="false" data-ja="ゲームごと">Per game type</button>
+        </div>
+        <div class="heat-key" id="heat-key" aria-live="polite">
         <span><span data-ja="最低">Lowest</span> <b id="heat-low"></b></span>
         <span><span data-ja="中央値">Median</span> <b id="heat-mid"></b></span>
         <span><span data-ja="最高">Highest</span> <b id="heat-high"></b></span>
       </div>
-      <table class="odds" id="ranks" aria-describedby="scope heat-key">
+      </div>
+      <p class="fine" id="scale-note"></p>
+      <table class="odds" id="ranks" aria-describedby="scope scale-note heat-key">
         <thead><tr><th scope="col" data-ja="役">Hand rank</th><th scope="col">NLHE</th><th scope="col">Bluff NLHE</th><th scope="col">PLO</th><th scope="col">Bluff PLO</th></tr></thead>
         <tbody>
         <tr><th scope="row" data-ja="ハイカード">High card</th><td data-table="0.05316" data-player="17.405301666666666"><span>0.053%</span><span hidden>17.41%</span></td><td class="bluff" data-table="0.0001" data-player="5.24893"><span>&lt;0.001%</span><span hidden>5.25%</span></td><td data-table="0" data-player="2.988548333333333"><span>0%</span><span hidden>2.99%</span></td><td class="bluff" data-table="0" data-player="0.45833666666666667"><span>0%</span><span hidden>0.458%</span></td></tr>
@@ -106,7 +152,8 @@
       <summary data-ja="ポットとレーキの計算方法">How the pot and rake estimates work</summary>
       <p data-ja="RakeAtPokerのPokerStars（6人、$1/$2）の実測値。NLHEは1,848,520回でフロップ到達率48.61%、1回あたりレーキ$0.73。PLOは584,820回で72.42%、$1.26。ライブ卓の実測値ではありません。">RakeAtPoker reports 1,848,520 PokerStars NLHE hands (48.61% saw the flop, $0.73 rake per deal) and 584,820 PLO hands (72.42%, $1.26). Select six players and $1/$2 in the sources below. Casino figures use these online games as proxies.</p>
       <p data-ja="フロップ前の終了時は平均$5と仮定。各ゲームでフロップ以降のポットを4万回生成し、実測の平均ポットとレーキに合わせました（$4を加えた対数正規分布、最大$1,200）。別レートではBBに比例して調整。両形式に同じポットを用い、新形式では6人分のアンティを加算します。">The model assumes an average $5 pot when a deal ends preflop. For each game, 40,000 simulated flop pots follow a lognormal distribution plus $4, capped at $1,200. The model fits both the reported average pot and rake per deal. Pots scale with the big blind. Bluff uses the same draws plus six antes.</p>
-      <p data-ja="対象ポットごとに料率と上限を適用し、平均レーキに徴収対象の割合と時間あたりの配牌数を掛けます。徴収割合の変更は売上だけに反映。カジノは$9超、オンラインはフロップ到達が条件。端数処理・経費・特別徴収を除く試算です。">For each eligible pot, take the smaller of the percentage fee and the cap. Multiply the average fee by the raked share and hands per hour. Overriding the share changes revenue only. Both models assume a flop, and the casino model excludes pots of $9 or less. Estimates exclude chip rounding, special drops and costs.</p>
+      <p data-ja="新ルール案では、カジノはフロップ前に決着したハンドでのみアンティを受け取ります。フロップに進まなかった割合を推定値とし、6人分のアンティと毎時の配牌数を掛けます。レーキが発生するハンドとの重複を避けるため、この割合は100%からレーキ対象の割合を引いた値を上限とします。オンラインと通常の2形式は対象外です。">For the proposed casino rule, the model uses the share of deals without a flop as a proxy for preflop folds. Multiply that share by six antes and deals per hour. To keep the two fees on separate deals, the fold share cannot exceed 100% minus the raked share. Online and standard games collect no antes for the house.</p>
+      <p data-ja="対象ポットごとに料率と上限を適用し、平均レーキに徴収対象の割合と時間あたりの配牌数を掛けます。徴収割合の変更は売上だけに反映。通常のレーキはフロップ到達が条件で、カジノはさらに$9超のポットに限定。端数処理・経費・特別徴収を除く試算です。">For each eligible pot, take the smaller of the percentage fee and the cap. Multiply the average fee by the raked share and hands per hour. Overriding the share changes revenue only. Regular rake requires a flop and, in the casino model, a pot over $9. Estimates exclude chip rounding, special drops and costs.</p>
       <p data-ja="弱い手でもチャレンジで勝てるため参加率が上がる可能性があります。実地テストでは参加率、フロップ到達率、配牌速度と時間あたりのレーキを比較します。">A challenge gives a weaker hand another way to win. To test whether players stay in more often, compare voluntary preflop participation, flop frequency, deals per hour and hourly rake in a live trial.</p>
     </details>
     <footer><span data-ja="データ・料率　2026年12月15日確認">Sources checked 15 Dec 2026</span> · <a href="https://www.rakeatpoker.com/averagepot.php" data-ja="平均ポット">Average pots</a> · <a href="https://www.rakeatpoker.com/streets.php" data-ja="フロップ率">Flop rates</a> · <a href="https://www.rakeatpoker.com/rakestake.php" data-ja="レーキ">Rake per deal</a> · <a href="https://www.redhawkcasino.com/wp-content/uploads/2026/03/RH-Poker-Room-2026-Rules-web-11x17-1.pdf" target="_blank" rel="noopener">Red Hawk Casino ↗</a> · <a href="https://www.pokerstars.com/poker/room/rake/" target="_blank" rel="noopener">PokerStars ↗</a></footer>

@@ -1,0 +1,108 @@
+name: Portfolio browser check
+on:
+  push:
+    branches: ['portfolio/heatmap-scales-and-ante-revenue']
+permissions:
+  contents: read
+jobs:
+  layout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check navigation and responsive layout in Chrome
+        run: |
+          set -eu
+          if ! fc-list :lang=ja | grep -q .; then sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk; fi
+          python3 -m http.server 8000 --bind 127.0.0.1 >/dev/null 2>&1 &
+          chromedriver --port=9515 &
+          sleep 2
+          python3 - <<'PY'
+          import json, urllib.request
+          def call(route, payload):
+              req = urllib.request.Request("http://127.0.0.1:9515/session"+route, data=json.dumps(payload).encode(), headers={"Content-Type":"application/json"})
+              with urllib.request.urlopen(req) as r:
+                  return json.load(r)['value']
+          options = {'browserName':'chrome','goog:chromeOptions':{'args':['--headless=new','--disable-dev-shm-usage']}}
+          session = call('',{'capabilities':{'alwaysMatch':options}})['sessionId']
+          def post(route, payload):
+              return call('/'+session+route,payload)
+          def js(src):
+              return post('/execute/sync',{'script':src,'args':[]})
+
+          import time
+          base="http://127.0.0.1:8000/"
+          def size(width):
+              post('/goog/cdp/execute',{'cmd':'Emulation.setDeviceMetricsOverride','params':{'width':width,'height':900,'deviceScaleFactor':1,'mobile':False}})
+          def snap(name,sy=0,h=1000,scale=.8):
+              raw=post('/goog/cdp/execute',{'cmd':'Page.captureScreenshot','params':{'format':'webp','quality':77,'captureBeyondViewport':True,'clip':{'x':0,'y':sy,'width':js("return innerWidth"),'height':h,'scale':scale}}})['data']
+              for i in range(0,len(raw),1800):
+                  print(f"FRAME_{name}_{i} "+raw[i:i+1800])
+          def go(page):
+              post('/url',{'url':base+page+'?lang=en'})
+          import re,base64,statistics
+          def click(id):
+              js("document.getElementById('"+id+"').click()")
+          def row(n):
+              return js("return Array.from(document.querySelector('#revenue').tBodies[0].rows["+str(n)+"].cells).slice(1).map(c=>c.textContent)")
+          def setVal(id,v):
+              js("const e=document.getElementById('"+id+"');e.value='"+str(v)+"';e.dispatchEvent(new Event('input',{bubbles:true}))")
+          size(1440)
+          go("poker.html")
+          for lang in ['en','ja']:
+              if lang=='ja':js("document.querySelector('.language').click()")
+              assert js('return document.documentElement.lang')==lang
+              for width in [320,375,390,430,640,680,736,768,811,900,1024,1440]:
+                  size(width)
+                  assert js("return document.documentElement.scrollWidth<=innerWidth"),(lang,width)
+                  if width==375 and lang=='en':snap('phone',0,2340,.8)
+              if lang=='en':
+                  snap('skill',0,1050,.72)
+                  snap('live',js("return document.querySelector('#operator').offsetTop"),785,.72)
+              for venue in ['live','online']:
+                  click(venue)
+                  print('REVENUE',venue,lang,[row(i) for i in range(2,8)])
+                  assert row(2)==(['$44.18','$46.24','$78.00','$80.63'] if venue=='live' else ['$58.40','$62.67','$100.80','$106.38'])
+                  assert row(3)==(['$0.00','$23.13','$0.00','$12.41'] if venue=='live' else ['$0.00']*4)
+                  assert row(5)==(['$44.18','$69.37','$78.00','$93.04'] if venue=='live' else row(2))
+                  if venue=='live':
+                      click('collect')
+                      assert row(2)==row(5)
+                      click('collect')
+                      setVal('share',100)
+                      assert row(3)==['$0.00']*4
+                      setVal('share',0)
+                      assert row(2)==['$0.00']*4 and row(5)==row(3)
+                      setVal('share','')
+                      setVal('ante',0)
+                      assert row(2)==row(5) and row(5)[0]==row(5)[1]
+                      setVal('ante',.5)
+                      assert row(3)==['$0.00','$46.25','$0.00','$24.82']
+                      setVal('ante',.25)
+              click('live')
+              for seat in ['best','seat']:
+                  click(seat)
+                  for mode in ['all','hand','game']:
+                      click(mode+'-scale')
+                      entries=js("""return Array.from(document.querySelectorAll('#ranks td'),td=>[Number(td.dataset["""+('"player"' if seat=='seat' else '"table"')+"""]),getComputedStyle(td).backgroundColor])""")
+                      groups=[entries] if mode=='all' else ([entries[i:i+4] for i in range(0,44,4)] if mode=='hand' else [entries[i::4] for i in range(4)])
+                      for g in groups:
+                          low,high=min(g)[0],max(g)[0]
+                          mid=statistics.median(e[0] for e in g)
+                          for v,color in g:
+                              t=(v-low)/(mid-low) if v<mid else (v-mid)/(high-mid)
+                              a,b=([255,172,171],[255,239,163]) if v<mid else ([255,239,163],[155,229,180])
+                              assert color=='rgb('+', '.join(str(int(x+(y-x)*t+.5)) for x,y in zip(a,b))+')',(v,color,mode)
+                      if lang=='en' and seat=='seat' and mode=='hand':
+                          snap("heatmap",js("return document.getElementById('river').offsetTop"),720,.79)
+              if lang=='en':js("document.querySelector('.language').click()")
+              assert js("return document.querySelector('#seat').ariaPressed==='true' && document.querySelector('#game-scale').ariaPressed==='true'")
+              if lang=='en':js("document.querySelector('.language').click()")
+              click('all-scale')
+              click('best')
+              pdf=post('/goog/cdp/execute',{'cmd':'Page.printToPDF','params':{'preferCSSPageSize':True}})['data']
+              print('Pages',lang,len(re.findall(rb'/Type\s*/Page\b',base64.b64decode(pdf))))
+              print('PASS',lang)
+          PY
