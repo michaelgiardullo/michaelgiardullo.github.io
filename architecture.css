@@ -22,6 +22,9 @@
   background:#fafbfc; font:bold 11px/17px "Helvetica Neue",Arial,sans-serif;
   text-transform:uppercase; letter-spacing:.095em;
 }
+@media(min-width:761px) {
+  .system[data-edges*="cd"] .layer:nth-of-type(2) h2 { left:50%; transform:translateX(-50%) }
+}
 .part {
   grid-area:1/var(--col); min-width:0; border:1px solid #bec5cc; border-radius:7px;
   padding:12px 15px; background:white; box-shadow:0 2px 4px #28334209;
@@ -52,6 +55,7 @@
   .architecture h1,.architecture .subtitle,.architecture .kicker { margin-inline:2% }
   .system { padding:24px 15px 18px }
   .layer { display:flex; flex-direction:column; gap:29px; padding:21px 16px 15px }
+  .layer h2 { font-size:10px; letter-spacing:.06em; left:9px }
   .part { padding:12px 13px }
   .part h3 { margin-top:8px }
   .extras { flex-direction:column; gap:14px }

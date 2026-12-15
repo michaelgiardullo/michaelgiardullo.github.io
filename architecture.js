@@ -19,13 +19,14 @@
       let d;
       if (mobile && b.y-a.bottom>80) {
         // Skip unrelated boxes via the outer gutter.
-        const left = edge==='de' || edge==='eh';
+        const left = edge==='de';
         const x = left ? 8 : bounds.width-8;
         d = 'M'+(left?a.x:a.right)+' '+a.cy+' H'+x+' V'+b.cy+' H'+(left?b.x:b.right);
       } else if (Math.abs(a.cy-b.cy)<1) {
         d = a.cx<b.cx ? 'M'+a.right+' '+a.cy+' H'+b.x : 'M'+a.x+' '+a.cy+' H'+b.right;
       } else if (Math.abs(a.cx-b.cx)<1) {
-        d = 'M'+a.cx+' '+a.bottom+' V'+b.y;
+        const x = mobile && b.y-a.bottom>50 ? a.x + .86*(a.right-a.x) : a.cx;
+        d = 'M'+x+' '+a.bottom+' V'+b.y;
       } else {
         // The approved recruiting query branches into two independent searches.
         d = 'M'+a.cx+' '+a.bottom+' V'+((a.bottom+b.y)/2)+' H'+b.cx+' V'+b.y;
