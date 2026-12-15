@@ -125,8 +125,32 @@ article {
   background: #1a1a1a;
   border: 1px solid var(--rule);
   border-radius: 10px;
-  padding: clamp(20px, 2.5vw, 30px);
+  --pad: clamp(20px, 2.5vw, 30px);
+  padding: var(--pad);
 }
+.preview {
+  display: block;
+  margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) 10px;
+  border-radius: 9px 9px 0 0;
+}
+.preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+  border-bottom: 1px solid var(--rule);
+  filter: grayscale(1);
+}
+.preview:hover img, .preview:focus-visible img { filter: none; }
+.preview:hover { text-decoration: none; }
+.caption {
+  display: flex;
+  justify-content: space-between;
+  padding: 13px var(--pad) 4px;
+  color: var(--muted);
+  font-size: .78rem;
+}
+.preview:is(:hover, :focus-visible) .caption span:last-child { color: white; text-decoration: underline; }
 h3 {
   font-size: clamp(1.25rem, 2.15vw, 1.45rem);
   letter-spacing: -.035em;
