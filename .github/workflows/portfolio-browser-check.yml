@@ -1,0 +1,80 @@
+name: Portfolio browser check
+on:
+  push:
+    branches: ['portfolio/writing-hybrid-retrieval']
+permissions:
+  contents: read
+jobs:
+  layout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check navigation and responsive layout in Chrome
+        run: |
+          set -eu
+          if ! fc-list :lang=ja | grep -q .; then sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk; fi
+          python3 -m http.server 8000 --bind 127.0.0.1 >/dev/null 2>&1 &
+          chromedriver --port=9515 &
+          sleep 2
+          python3 - <<'PY'
+          import json, urllib.request
+          def call(route, payload):
+              req = urllib.request.Request("http://127.0.0.1:9515/session"+route, data=json.dumps(payload).encode(), headers={"Content-Type":"application/json"})
+              with urllib.request.urlopen(req) as r:
+                  return json.load(r)['value']
+          options = {'browserName':'chrome','goog:chromeOptions':{'args':['--headless=new','--disable-dev-shm-usage']}}
+          session = call('',{'capabilities':{'alwaysMatch':options}})['sessionId']
+          def post(route, payload):
+              return call('/'+session+route,payload)
+          def js(src):
+              return post('/execute/sync',{'script':src,'args':[]})
+
+          import time
+          base="http://127.0.0.1:8000/"
+          def size(width):
+              post('/goog/cdp/execute',{'cmd':'Emulation.setDeviceMetricsOverride','params':{'width':width,'height':900,'deviceScaleFactor':1,'mobile':False}})
+          def snap(name,sy=0,h=1000,scale=.8):
+              raw=post('/goog/cdp/execute',{'cmd':'Page.captureScreenshot','params':{'format':'webp','quality':77,'captureBeyondViewport':True,'clip':{'x':0,'y':sy,'width':js("return innerWidth"),'height':h,'scale':scale}}})['data']
+              for i in range(0,len(raw),1800):
+                  print(f"FRAME_{name}_{i} "+raw[i:i+1800])
+          def go(page):
+              post('/url',{'url':base+page+'?lang=en'})
+          import re,base64,statistics
+          def click(id):
+              js("document.getElementById('"+id+"').click()")
+          def row(n):
+              return js("return Array.from(document.querySelector('#revenue').tBodies[0].rows["+str(n)+"].cells).slice(1).map(c=>c.textContent)")
+          def setVal(id,v):
+              js("const e=document.getElementById('"+id+"');e.value='"+str(v)+"';e.dispatchEvent(new Event('input',{bubbles:true}))")
+          for page in ['writing.html']:
+              size(1440)
+              go(page)
+              for lang in ['en','ja']:
+                  if lang=='ja': js("document.querySelector('.language').click()")
+                  assert js("return document.documentElement.lang")==lang
+                  for width in [320,375,390,430,680,736,760,761,768,960,1024,1200,1440]:
+                      size(width)
+                      time.sleep(.05)
+                      ok=js("return document.documentElement.scrollWidth<=innerWidth")
+                      assert ok,(page,lang,width)
+                      if page!='poker.html':
+                          check=js("""const boxes=[...document.querySelectorAll('.part')], paths=[...document.querySelectorAll('.wires g path')], w=document.querySelector('.wires').getBoundingClientRect();
+                            const rects=[...boxes,...document.querySelectorAll(".layer h2")].map(n=>n.getBoundingClientRect());
+                            const bad=paths.some(p=>{for(let i=3;i<p.getTotalLength()-3;i+=3){const point=p.getPointAtLength(i), x=point.x+w.left,y=point.y+w.top;
+                            if(rects.some(b=>x>b.left+1&&x<b.right-1&&y>b.top+1&&y<b.bottom-1))return true;}return false});
+                            return [boxes.length,paths.length,bad,[...document.querySelectorAll('.brand use')].every(n=>n.getBBox().width>0),boxes.every(n=>n.clientWidth>=n.scrollWidth)]""")
+                          assert check==[12,11,False,True,True],(page,width,lang,check)
+                      if width==375 and lang=='en' and page=='writing.html':snap('phone',0,2670,.66)
+                  snap('writing'+lang,0,1250,.73)
+                  js("document.querySelector('details').open=true")
+                  assert js("return document.querySelectorAll('.note').length===7 && [...document.querySelectorAll('.note')].every(x=>x.offsetHeight>0)")
+                  if lang=='ja': assert js("return document.querySelector('#part-e h3').textContent==='ハイブリッド検索'")
+                  for width in [320,390,768,1440]:
+                      size(width)
+                      assert js("return document.documentElement.scrollWidth<=innerWidth"), (width,lang,'details')
+                  js("document.querySelector('details').open=false")
+              print('PASS',page)
+          PY

@@ -19,8 +19,8 @@
   <main class="architecture">
     <div class="kicker" data-ja="アーキテクチャ">Architecture</div>
     <h1 data-ja="AI脚本執筆支援ツール">AI Writing Engine</h1>
-    <p class="subtitle" data-ja="参考資料からシーンの執筆・講評まで">From reference library to reviewed scene</p>
-    <figure class="system" data-edges="ab bc* be de ef fi ih hg*">
+    <p class="subtitle" data-ja="執筆と講評を支えるハイブリッド検索">How hybrid search supports scene drafting and review</p>
+    <figure class="system" data-edges="ab bc* be de ef fi ih hg gj jk kl">
       <svg class="wires" aria-hidden="true"><defs><marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 0 8 1.7 4Z" fill="#303944"/></marker></defs><g></g></svg>
       <section class="layer">
         <h2 data-ja="参考資料の構築">Reference library</h2>
@@ -36,8 +36,8 @@
         </div>
         <div class="part" id="part-c" style="--col:3">
           <div class="brand"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="assets/technology.svg?v=7#qwen"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><use href="assets/technology.svg?v=7#ollama"/></svg><span>Qwen3 · Ollama</span></div>
-          <h3 data-ja="ローカル埋め込み">Local embeddings</h3>
-          <p data-ja="原文と解説をベクトル化し、コサイン類似度で検索。">Index original text and explanations for cosine search.</p>
+          <h3 data-ja="ローカルでのベクトル化">Local embeddings</h3>
+          <p data-ja="原文・解説・検索文を手元の環境でベクトル化。">Embed passages, explanations and search queries locally.</p>
         </div>
       </section>
       <section class="layer">
@@ -49,8 +49,8 @@
         </div>
         <div class="part" id="part-e" style="--col:2">
           <div class="brand"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="assets/technology.svg?v=7#python"/></svg><span>Python · PostgreSQL</span></div>
-          <h3 data-ja="全文検索">Full-text search</h3>
-          <p data-ja="原文、解説、分類から候補を抽出して順位付け。">Rank passages by text, explanation and topic.</p>
+          <h3 data-ja="ハイブリッド検索">Hybrid search</h3>
+          <p data-ja="両方のデータベースで全文検索とベクトル検索の結果を統合。">Combine full-text and vector matches from both libraries.</p>
         </div>
         <div class="part" id="part-f" style="--col:3">
           <div class="brand"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="assets/technology.svg?v=7#openai"/></svg><span>ChatGPT · Frontier model</span></div>
@@ -59,11 +59,11 @@
         </div>
       </section>
       <section class="layer">
-        <h2 data-ja="執筆と講評">Writing studio</h2>
+        <h2 data-ja="執筆">Writing studio</h2>
         <div class="part" id="part-i" style="--col:3">
           <div class="brand"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="assets/technology.svg?v=7#openai"/></svg><span>ChatGPT · RAG</span></div>
-          <h3 data-ja="ト書きの生成">Action draft</h3>
-          <p data-ja="あらすじと選んだ原文から柱とト書きを生成。">Use the outline and full passages to draft action.</p>
+          <h3 data-ja="柱とト書きの生成">Action draft</h3>
+          <p data-ja="あらすじと参考箇所の原文を基に、柱とト書きを生成。">Draft headings and action from the outline and full passages.</p>
         </div>
         <div class="part" id="part-h" style="--col:2">
           <div class="brand"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="assets/technology.svg?v=7#sqlite"/></svg><span>Editor · SQLite</span></div>
@@ -71,13 +71,31 @@
           <p data-ja="作者がセリフを加え、編集履歴を保存。">The writer adds dialogue and saves each version.</p>
         </div>
         <div class="part" id="part-g" style="--col:1">
+          <div class="brand"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="assets/technology.svg?v=7#python"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><use href="assets/technology.svg?v=7#sqlite"/></svg><span>Python · SQLite</span></div>
+          <h3 data-ja="講評のキャッシュ">Review cache</h3>
+          <p data-ja="保存済みの講評や調査結果を再利用できるか確認。">Check for a matching report or reusable research.</p>
+        </div>
+      </section>
+      <section class="layer">
+        <h2 data-ja="講評">Review</h2>
+        <div class="part" id="part-j" style="--col:1">
+          <div class="brand"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="assets/technology.svg?v=7#openai"/></svg><span>ChatGPT · Hybrid RAG</span></div>
+          <h3 data-ja="講評用の資料検索">Review research</h3>
+          <p data-ja="軽微な修正なら資料を再利用。それ以外は両方の資料を再検索。">Reuse sources for minor edits or plan fresh searches in both libraries.</p>
+        </div>
+        <div class="part" id="part-k" style="--col:2">
           <div class="brand"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="assets/technology.svg?v=7#openai"/></svg><span>ChatGPT · Codex</span></div>
           <h3 data-ja="シーンの講評">Scene review</h3>
-          <p data-ja="該当する行を引用し、改善案を提示。">Cite specific lines and suggest revisions.</p>
+          <p data-ja="該当行と参考資料を示し、優先して直す点を提案。">Link feedback to lines and sources. Identify what to revise first.</p>
+        </div>
+        <div class="part" id="part-l" style="--col:3">
+          <div class="brand"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="assets/technology.svg?v=7#sqlite"/></svg><span>Editor · SQLite</span></div>
+          <h3 data-ja="修正と取り消し">Update and undo</h3>
+          <p data-ja="作者が原文と修正案を比較し、変更を適用または取り消し。">The writer compares wording, applies edits and can undo them.</p>
         </div>
       </section>
     </figure>
-    <p class="insight" data-ja="ChatGPTが検索拡張生成（RAG）に使う原文を選び、執筆時に全文を参照します。ベクトル検索は資料ライブラリで別に行います。">ChatGPT selects whole passages for retrieval-augmented generation (RAG). The writing step uses those passages directly. Vector search runs separately in the library.</p>
+    <p class="insight" data-ja="同じ原稿と設定なら、保存済みの講評を表示するため、ChatGPTの呼び出しは0回です。資料を再利用できる修正なら1回、新たに調査する場合は検索計画と講評で計2回です。">An unchanged draft with matching settings reopens the saved review with 0 ChatGPT calls. A small edit that can reuse the research takes 1 call. A fresh review takes 2 calls, one to plan searches and one to critique the scene.</p>
     <div class="extras">
       <details>
         <summary data-ja="処理の詳細">How it works</summary>
@@ -90,16 +108,24 @@
         <p data-ja="作者があらすじ、登場人物、メモを入力します。アプリは内容を検証し、執筆ジョブを登録します。">The writer submits an outline, cast and notes. The app validates the inputs and queues a writing job.</p>
       </div>
       <div class="note">
-        <div class="stage"><h2 data-ja="参考になる原文を選択">Find relevant examples</h2><span>Python · PostgreSQL · ChatGPT</span></div>
-        <p data-ja="Pythonが両方のデータベースを原文・解説・分類から検索します。ChatGPTが参考例を選び、必要に応じて作者に設定を確認します。">Python searches both collections by text, explanation and topic. ChatGPT selects examples and can ask the writer to clarify missing story details.</p>
+        <div class="stage"><h2 data-ja="語句と意味の両方から検索">Search by wording and meaning</h2><span>Python · PostgreSQL · pgvector</span></div>
+        <p data-ja="各データベースでPostgreSQLが全文検索の結果を順位付けします。Ollama上のQwen3が検索文をベクトル化します。検索には原文・解説とのコサイン類似度を使います。Pythonが全文検索と類似度検索の結果を交互に並べます。執筆と新規の講評で同じ仕組みを使います。">PostgreSQL ranks text matches in each library. Qwen3 embeds the query locally through Ollama. Python interleaves the text results with passages ranked by cosine similarity to the original text and its explanation. Drafts and fresh reviews use this same search process.</p>
       </div>
       <div class="note">
-        <div class="stage"><h2 data-ja="ト書きを生成">Draft the action</h2><span>ChatGPT · RAG</span></div>
-        <p data-ja="あらすじと選んだ原文をChatGPTに渡し、柱とト書きを生成します。各登場人物のセリフ欄は空欄にします。">The outline and selected passages go to ChatGPT. It drafts scene headings and visible action, leaving blank dialogue blocks for each character.</p>
+        <div class="stage"><h2 data-ja="ト書きを生成し、セリフは作者が執筆">Draft the action, leave dialogue to the writer</h2><span>ChatGPT · RAG</span></div>
+        <p data-ja="ChatGPTが候補から参考例を選び、必要に応じて作者に確認します。2回目の呼び出しでは選んだ箇所の原文とあらすじを基に、柱と画面に映る動作を生成します。作者が登場人物ごとにセリフを書き、原稿を保存します。">ChatGPT selects examples from the ranked results and can ask the writer for missing details. A second call uses the complete passages and outline to draft headings and visible action. The writer fills in each character’s dialogue and saves a version.</p>
       </div>
       <div class="note">
-        <div class="stage"><h2 data-ja="セリフを執筆し、講評を確認">Write dialogue and review</h2><span>Editor · ChatGPT</span></div>
-        <p data-ja="作者がセリフを書き、版を保存します。依頼するとChatGPTが該当箇所を示しながら講評し、修正は作者が判断します。">The author writes the dialogue and saves a version. On request, ChatGPT reviews that draft and cites specific lines. The author decides what to revise.</p>
+        <div class="stage"><h2 data-ja="現在のシーンだけを講評">Review the current scene</h2><span>ChatGPT · Hybrid RAG</span></div>
+        <p data-ja="新規の講評では、保存したシーン、あらすじ、登場人物、シーンのメモを基にChatGPTが最大8件の検索を計画します。書式、映像で伝える動作、セリフとその含意、構成とテンポの4分野を両方のデータベースで調べます。セリフが未記入なら、その検索は省きます。">For a fresh review, ChatGPT plans up to eight searches using the saved scene, outline, cast and scene notes. The engine searches both libraries for examples of formatting, visual action, dialogue and subtext, and structure and pacing. The engine skips dialogue searches until the author writes dialogue.</p>
+      </div>
+      <div class="note">
+        <div class="stage"><h2 data-ja="軽微な修正では調査結果を再利用">Reuse research for small edits</h2><span>Python · SQLite</span></div>
+        <p data-ja="自動モードでは、修正した箇所とその前後1ブロックずつに絞って講評できます。シーン全体を対象にすることもできます。意図を変えた場合は作者が再検索を指定できます。">Auto mode can review just the edited blocks and one block on either side. Whole scene mode keeps the entire draft in view. The writer can request a new search when the scene’s intent changes.</p>
+      </div>
+      <div class="note">
+        <div class="stage"><h2 data-ja="修正案を原文と比較">Compare each proposed edit</h2><span>Editor · SQLite</span></div>
+        <p data-ja="エディターが引用と保存済みの原稿を照合します。作者は該当箇所を確認して修正案を適用したり、元に戻したりできます。どちらもモデルを呼び出さず、履歴はSQLiteに残ります。">The editor checks each quote against the saved scene. The writer can apply a matched suggestion or undo it without another model call. SQLite keeps the version history.</p>
       </div>
       </details>
       <a href="assets/previews/writer.webp" data-ja="画面プレビュー ↗">Preview the interface ↗</a>
