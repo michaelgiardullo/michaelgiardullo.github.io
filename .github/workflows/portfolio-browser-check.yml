@@ -1,0 +1,69 @@
+name: Portfolio browser check
+on:
+  push:
+    branches: ['portfolio/expand-technical-skills']
+permissions:
+  contents: read
+jobs:
+  layout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check navigation and responsive layout in Chrome
+        run: |
+          set -eu
+          python3 -m http.server 8000 --bind 127.0.0.1 >/dev/null 2>&1 &
+          chromedriver --port=9515 &
+          sleep 2
+          python3 - <<'PY'
+          import json, urllib.request
+          def call(route, payload):
+              req = urllib.request.Request("http://127.0.0.1:9515/session"+route, data=json.dumps(payload).encode(), headers={"Content-Type":"application/json"})
+              with urllib.request.urlopen(req) as r:
+                  return json.load(r)['value']
+          options = {'browserName':'chrome','goog:chromeOptions':{'args':['--headless=new','--disable-dev-shm-usage']}}
+          session = call('',{'capabilities':{'alwaysMatch':options}})['sessionId']
+          def post(route, payload):
+              return call('/'+session+route,payload)
+          def js(src):
+              return post('/execute/sync',{'script':src,'args':[]})
+          for width in (320,375,390,430,735,736,768,960,1024,1440):
+              post('/goog/cdp/execute',{'cmd':'Emulation.setDeviceMetricsOverride','params':{'width':width,'height':844,'deviceScaleFactor':1,'mobile':width<768}})
+              post('/url',{'url':'http://127.0.0.1:8000/'})
+              report = js("""
+                const $ = s => document.querySelector(s);
+                const box = s => $(s).getBoundingClientRect();
+                return {
+                  width: innerWidth, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+                  columns: getComputedStyle($('#skills dl')).gridTemplateColumns.split(' ').length,
+                  skills: document.querySelectorAll('#skills dt').length,
+                  content: ['Airflow','Docker','Terraform fundamentals','Ollama','Qwen','Gemma','PySpark','Power BI','Snowflake','dbt','pgvector','Python','GitHub Actions','Fivetran','SAP S/4HANA'].every(s=>$('#skills').textContent.includes(s)),
+                  cards: document.querySelectorAll('article').length,
+                  links: Array.from(document.links).every(a => !a.hash || $(a.hash)),
+                  clipped: Array.from(document.querySelectorAll('article, h1, h3, p, a, li, dt, dd, nav')).filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>e.tagName),
+                  heroLines: Math.round(box('h1').height / parseFloat(getComputedStyle($('h1')).lineHeight)),
+                  buttonsBottom: box('.actions').bottom,
+                  wave: getComputedStyle($('canvas')).display,
+                  smallLinks: Array.from(document.links).filter(a=>a.offsetHeight<44).map(a=>a.innerText),
+                  overlap: box('nav').bottom>box('h1').top || box('.actions').bottom>box('#projects').top
+                };
+              """)
+              assert report['skills']==10 and report['content']
+              print(report,flush=True)
+              assert report['width']==width and report['overflow']==0 and report['cards']==6
+              assert report['columns']==(1 if width<736 else 2)
+              assert report['links'] and not report['clipped'] and not report['overlap'] and not report['smallLinks']
+              assert report['buttonsBottom']<700 and report['wave']==('none' if width<960 else 'block')
+              if width in (390,1440):
+                  import time
+                  time.sleep(.2)
+                  raw=post('/goog/cdp/execute',{'cmd':'Page.captureScreenshot','params':{'format':'jpeg','quality':78,'captureBeyondViewport':True,'clip':{'x':0,'y':js('return document.querySelector(\"#skills\").offsetTop'),'width':width,'height':js('return document.querySelector(\"#skills\").offsetHeight'),'scale':0.85 if width>800 else 1}}})['data']
+                  for i in range(0,len(raw),1800):
+                      print(f"FRAME_{width}_{i} "+raw[i:i+1800])
+              for dest in ('projects','skills','top'):
+                  js("document.querySelector('nav a[href=\"#"+dest+"\"]').click()")
+                  assert js("return location.hash")=='#'+dest
+          PY
