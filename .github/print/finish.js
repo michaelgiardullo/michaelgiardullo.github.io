@@ -20,16 +20,39 @@ async matrices => {
     code.prepend(svg);
   }
   await document.fonts.ready;
-  // Accommodate longer edits without letting a card split or clipping the footer.
+  // Find the largest readable type for each sheet in quarter-point increments.
+  // Measure the bottom content edge so printer margins never count as spare room.
   for (const page of document.querySelectorAll('.sheet')) {
-    let fits = false;
-    for (let step=0;step<=10;step++) {
-      page.style.setProperty('--fit', 1-step*.02);
-      fits = [page,...page.querySelectorAll('article, .copy, .code, .profile, dl, dd, h1, .role, .codes')].every(
-        e=>e.scrollHeight<=e.clientHeight+1 && e.scrollWidth<=e.clientWidth+1);
-      if (fits) break;
+    const bottom = page.getBoundingClientRect().bottom - parseFloat(getComputedStyle(page).paddingBottom);
+    const elements = [page, ...page.querySelectorAll('article, .copy, .code, .profile, dl, dd, h1, .role, .codes')];
+    const fits = () => page.lastElementChild.getBoundingClientRect().bottom <= bottom + .1
+      && elements.every(e => e.scrollWidth <= e.clientWidth + 1 && e.scrollHeight <= e.clientHeight + 1);
+    const set = (key, pt) => page.style.setProperty('--' + key, pt + 'pt');
+    const secondary = page.querySelector('.bio') ? 'bio' : 'skills';
+    const max = secondary === 'bio' ? 16 : 15;
+    let pt = max;
+    for (; pt >= 9; pt -= .25) {
+      set('body', pt);
+      set(secondary, secondary === 'bio' ? pt : pt - .5);
+      if (fits()) break;
     }
-    if (!fits) throw Error('Content exceeds two A4 sheets. Review the print layout before publishing.');
+    if (pt < 9) throw Error('Content exceeds the A4 print area on ' + page.className);
+    // A line break in one section may leave room for larger type in another.
+    for (const key of [secondary, 'body']) {
+      const start = parseFloat(page.style.getPropertyValue('--' + key));
+      for (let size = start + .25; size <= max; size += .25) {
+        set(key, size);
+        if (!fits()) {
+          set(key, size - .25);
+          break;
+        }
+      }
+    }
   }
   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+  const points = selector => (parseFloat(getComputedStyle(document.querySelector(selector)).fontSize) * .75).toFixed(2);
+  return {
+    intro: points('.bio'), projects1: points('.page1 article p'),
+    projects2: points('.page2 article p'), skills: points('dd'), qrLabels: points('.code')
+  };
 }
