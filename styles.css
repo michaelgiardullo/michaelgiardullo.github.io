@@ -36,9 +36,8 @@ a span[aria-hidden] { margin-left: .12em; }
   background: white;
   color: black;
   padding: 10px;
-  transform: translateY(-150%);
 }
-.skip:focus { transform: none; }
+.skip:not(:focus) { clip-path: inset(50%); pointer-events: none; }
 
 header { border-bottom: 1px solid var(--rule); }
 nav, footer, .actions {
