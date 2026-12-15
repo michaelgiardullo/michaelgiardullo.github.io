@@ -12,6 +12,9 @@ const schemas = [...new Set(tables.map(t=>t.id.split('.')[0]))];
 const indexOf = id => tables.findIndex(t=>t.id===id);
 let focusId = Math.max(0,indexOf('gold_facts.fct_orders'));
 let mode = 'keys', overview = false;
+const narrow = matchMedia('(max-width: 960px)');
+let layout;
+const isList = () => layout ? layout === 'list' : narrow.matches;
 function tableLink(i,details=''){
   return '<a class="node" data-node="'+i+'" href="#'+tables[i].id+'"><strong>'+nameOf(i)+'</strong>'+details+'</a>';
 }
@@ -40,7 +43,7 @@ function side(direction,links){
     ([...groups].map(([i,info])=>tableLink(i,info.join(''))).join('')||'<p>—</p>')+'</section>';
 }
 function drawEdges(highlight){
-  if(!overview)return;
+  if(!overview || isList())return;
   const svg=get('edges'), bounds=svg.getBoundingClientRect();
   const rects=tables.map((t,i)=>view.querySelector('[data-node="'+i+'"]').getBoundingClientRect());
   const lines=[];
@@ -62,7 +65,14 @@ function render(){
   get('overview').setAttribute('aria-pressed',overview);
   get('overview').textContent=overview?say('Back to table','テーブルに戻る'):say('All tables','全体図');
   results();
+  get('layout').hidden=!overview;
   if(overview){
+    get('list').setAttribute('aria-pressed',isList());
+    get('diagram').setAttribute('aria-pressed',!isList());
+    if(isList()){
+      view.innerHTML='<div class="directory">'+listTables()+'</div>';
+      return;
+    }
     view.innerHTML='<p class="guide">'+say('Select any table to inspect its columns and connections.','テーブルを選択して列や関連を確認できます。')+'</p><div class="scroll"><div class="map"><svg id="edges" aria-hidden="true"></svg>'+listTables()+'</div></div>';
     drawEdges();
     return;
@@ -83,6 +93,8 @@ function route(){
 }
 for(const id of ['lineage','keys']) get(id).onclick=()=>{mode=id;render();};
 get('overview').onclick=()=>{location.hash=overview?tables[focusId].id:'all';};
+for(const id of ['list','diagram']) get(id).onclick=()=>{layout=id;render();};
+narrow.addEventListener('change',()=>{if(overview && !layout)render();});
 search.oninput=results;
 search.onkeydown=e=>{if(e.key==='Escape'){search.value='';results();}};
 document.addEventListener('click',event=>{
@@ -90,7 +102,7 @@ document.addEventListener('click',event=>{
   search.value=''; results();get('schema').scrollIntoView();
 });
 for(const event of ['mouseover','focusin','focusout','mouseleave'])view.addEventListener(event,e=>{
-  if(!overview)return;
+  if(!overview || isList())return;
   const item=e.target.closest('[data-node]');
   drawEdges(item&&!['focusout','mouseleave'].includes(event)?Number(item.dataset.node):null);
 });

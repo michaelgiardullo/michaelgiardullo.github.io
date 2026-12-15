@@ -22,7 +22,7 @@
   background:#fafbfc; font:bold 11px/17px "Helvetica Neue",Arial,sans-serif;
   text-transform:uppercase; letter-spacing:.095em;
 }
-@media(min-width:761px) {
+@media(min-width:961px) {
   .system[data-edges*="cd"] .layer:nth-of-type(2) h2 { left:50%; transform:translateX(-50%) }
 }
 .part {
@@ -43,20 +43,28 @@
 .extras .note { margin:22px 0 0; max-width:80ch; font-size:.95rem }
 .extras h2 { font-size:1rem }
 .extras p { margin-top:5px }
-@media (min-width:761px) and (max-width:965px) {
+@media (min-width:961px) and (max-width:1100px) {
   .system { padding-inline:16px }
   .layer { gap:34px; padding-inline:12px }
   .part { padding:12px }
   .brand { font-size:12px }
   .part p { font-size:13px }
 }
-@media(max-width:760px){
-  .architecture { width:94%; margin-top:22px }
+@media(max-width:960px){
+  .architecture { width:min(94%, 42rem); margin-top:22px }
   .architecture h1,.architecture .subtitle,.architecture .kicker { margin-inline:2% }
   .system { padding:24px 15px 18px }
   .layer { display:flex; flex-direction:column; gap:29px; padding:21px 16px 15px }
-  .layer h2 { font-size:10px; letter-spacing:.06em; left:9px }
-  .part { padding:12px 13px }
+  .layer h2 { font-size:.72rem; letter-spacing:.06em; left:9px }
+  .part { padding:clamp(13px,3.8vw,22px); overflow-wrap:anywhere }
+  .brand { font-size:clamp(.84rem,3.55vw,.98rem); flex-wrap:wrap }
+  .brand span { min-width:0; flex:1 1 9rem }
+  .part p { font-size:clamp(.95rem,3.95vw,1.05rem); line-height:1.5 }
+  .part h3 { font-size:clamp(1.1rem,4.65vw,1.35rem) }
+  .layer h2 { max-width:80%; line-height:1.3 }
+  .extras a { white-space:normal }
+  .extras :is(a,summary) { min-height:44px; padding-block:10px; font-size:1rem }
+  .extras details { width:100% }
   .part h3 { margin-top:8px }
   .extras { flex-direction:column; gap:14px }
 }

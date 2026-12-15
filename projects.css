@@ -75,14 +75,14 @@ td,th { padding:9px 10px; border-bottom:1px solid var(--line); overflow-wrap:any
 th { color:#aaa; font-size:.78rem }
 #schema td { font:13px/1.45 monospace }
 .note { font-size:.84rem; margin:16px 0 }
-@media(max-width:800px){
+@media(max-width:960px){
   .controls input { width:100% }
   .controls { gap:6px; font-size:.78rem }
   .controls button { flex:auto; padding:10px 5px }
   .focus { display:flex; flex-direction:column; align-items:stretch; padding:13px; gap:15px }
   .hub { margin:0; padding:12px }
   .side::after { content:none }
-  #schema td { font-size:11px; padding:8px 3px }
+  #schema td { padding:10px 4px }
 }
 
 #deck { width:min(91%,990px); padding:35px 0 44px }
@@ -145,7 +145,7 @@ th { color:#aaa; font-size:.78rem }
   .figures div:last-child { grid-column:1/-1 }
   .figures div { padding:11px }
   .odds th:first-child { width:26% }
-  #deck .odds :is(th,td),#revenue .hourly :is(td,th) { font-size:clamp(.6rem,2.78vw,.85rem); padding:8px 2px }
+  #deck .odds :is(th,td) { font-size:clamp(.81rem,3.36vw,.9rem); padding:9px 2px }
   .lead,#stakes { font-size:.94rem }
   .tabs button { padding:8px 10px; min-height:42px }
   #deck { width:93% }
@@ -216,4 +216,65 @@ th { color:#aaa; font-size:.78rem }
   #deck .figures strong { font-size:16px }
   #deck .settings { margin:5px 0 }
   #deck h2 { font-size:13px }
+}
+
+@media screen {
+  html { -webkit-text-size-adjust:100% }
+  .directory { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr)); gap:18px }
+  .directory .group { min-width:0 }
+  #layout:not([hidden]) { display:flex; gap:8px; margin-bottom:12px }
+  #layout button { flex:1 }
+}
+@media screen and (max-width:960px) {
+  header { min-height:64px }
+  header a, #schema > a { display:inline-flex; align-items:center; min-height:44px; font-size:.96rem }
+  #schema, #deck { padding-block:24px max(40px,env(safe-area-inset-bottom)); overflow-wrap:anywhere }
+  #schema h1, #deck h1 { font-size:clamp(1.85rem,7.6vw,2.6rem) }
+  #schema .subtitle { font-size:1rem }
+  .controls { margin:18px 0; font-size:clamp(.82rem,3.5vw,.96rem) }
+  .controls input { font-size:1rem }
+  .controls > *, #layout button, .settings input, #deck .tabs button, .node { min-height:46px }
+  .node { font-size:.9rem }
+  .node small { font-size:.83rem }
+  .scroll { max-height:70svh; overscroll-behavior-inline:contain }
+  #schema table { table-layout:fixed }
+  #schema th:first-child { width:46% }
+  #schema th:nth-child(2) { width:32% }
+  #schema :is(th,td) { padding-inline:4px; font-size:clamp(.8rem,3.5vw,.94rem) }
+  summary { min-height:44px; padding-block:10px }
+  .lead, #stakes, .pitch p { font-size:clamp(1rem, .85rem + .6vw, 1.1rem) }
+  #fold-rule { min-height:44px; align-items:flex-start }
+  #fold-rule input { width:20px; height:20px }
+  .figures p, .fine, #deck details p, #deck footer, #deck footer a { font-size:.91rem }
+  #deck footer a { display:inline-block; padding-block:9px }
+  .settings label { min-width:0 }
+  .settings input { min-width:0 }
+}
+@media screen and (max-width:680px) {
+  .split { align-items:stretch; flex-direction:column; gap:12px }
+  .tabs button { flex:1; font-size:.94rem }
+  #scale-tabs button { font-size:clamp(.8rem,3.5vw,.9rem) }
+  .heat-key { font-size:clamp(.75rem,3.15vw,.85rem) }
+  #deck #edge :is(th,td) { font-size:.9rem }
+  #deck .odds th:not(:first-child) { text-wrap:balance }
+  #ranks th:first-child { width:26%; text-wrap:balance }
+  #ranks td { letter-spacing:-.025em }
+  #deck .odds thead { position:sticky; top:0; z-index:1; background:#101010 }
+  #deck .odds th { overflow-wrap:normal }
+  #deck .odds tbody th { hyphens:auto }
+  #deck #revenue :is(td,th) { font-size:clamp(.84rem,3.65vw,1rem); text-align:center }
+  #deck #revenue .hourly { border-radius:6px }
+  /* Leave four equal columns for the amounts. */
+  #revenue:not([hidden]), #totals table { display:block }
+  :is(#revenue,#totals table) :is(thead,tbody) { display:block }
+  :is(#revenue,#totals table) tr:not([hidden]) { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)) }
+  #deck :is(#revenue,#totals table) tr > :first-child { grid-column:1/-1; text-align:left; width:auto; border:0; padding:8px 2px 0; font-weight:600 }
+  #deck :is(#revenue,#totals table) td { text-align:center; padding:4px 0 8px }
+  #deck #totals th:not(:first-child) { text-align:center }
+}
+@media screen and (max-width:24rem) {
+  #deck #ranks, #ranks :is(thead,tbody) { display:block }
+  #ranks tr { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:2px }
+  #deck #ranks tr > :first-child { grid-column:1/-1; width:auto; border:0; padding:8px 0 2px }
+  #deck #ranks td { padding-inline:0 }
 }

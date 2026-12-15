@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title data-ja="ECシミュレーターのテーブル関連図">Order Flow — Schema explorer</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="projects.css">
+  <link rel="stylesheet" href="projects.css?v=16">
   <script src="script.js?v=5" defer></script>
-  <script defer src="schema.js"></script>
+  <script defer src="schema.js?v=16"></script>
 </head>
 <body>
   <header>
@@ -25,6 +25,10 @@
       <input type="search" id="search" autocomplete="off" aria-label="Find table or field" data-ja-label="テーブル名・列名を検索">
     </div>
     <div id="results" hidden></div>
+    <div id="layout" hidden>
+      <button id="list" data-ja="一覧">List</button>
+      <button id="diagram" data-ja="関連図">Diagram</button>
+    </div>
     <div id="view"></div>
     <p class="note" data-ja="業務用の6スキーマを表示しています。キーは論理的な関係を示します。顧客IDは顧客の履歴をまたいで同じ人物を表します。">This snapshot covers six business schemas. Keys describe logical joins. Customer identity links span historical versions of a customer.</p>
     <a data-local href="commerce.html" data-ja="処理の流れを見る →">View pipeline architecture →</a>
