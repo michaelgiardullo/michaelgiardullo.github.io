@@ -1,0 +1,61 @@
+name: Portfolio browser check
+on:
+  push:
+    branches: ['portfolio/robot-wave']
+permissions:
+  contents: read
+jobs:
+  layout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check navigation and responsive layout in Chrome
+        run: |
+          set -eu
+          if ! fc-list :lang=ja | grep -q .; then sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk; fi
+          python3 -m http.server 8000 --bind 127.0.0.1 >/dev/null 2>&1 &
+          chromedriver --port=9515 &
+          sleep 2
+          python3 - <<'PY'
+          import json, urllib.request
+          def call(route, payload):
+              req = urllib.request.Request("http://127.0.0.1:9515/session"+route, data=json.dumps(payload).encode(), headers={"Content-Type":"application/json"})
+              with urllib.request.urlopen(req) as r:
+                  return json.load(r)['value']
+          options = {'browserName':'chrome','goog:chromeOptions':{'args':['--headless=new','--disable-dev-shm-usage']}}
+          session = call('',{'capabilities':{'alwaysMatch':options}})['sessionId']
+          def post(route, payload):
+              return call('/'+session+route,payload)
+          def js(src):
+              return post('/execute/sync',{'script':src,'args':[]})
+
+          import time
+          base="http://127.0.0.1:8000/"
+          def size(width):
+              post('/goog/cdp/execute',{'cmd':'Emulation.setDeviceMetricsOverride','params':{'width':width,'height':900,'deviceScaleFactor':1,'mobile':False}})
+          def snap(name,sy=0,h=1000,scale=.8):
+              raw=post('/goog/cdp/execute',{'cmd':'Page.captureScreenshot','params':{'format':'webp','quality':77,'captureBeyondViewport':True,'clip':{'x':0,'y':sy,'width':js("return innerWidth"),'height':h,'scale':scale}}})['data']
+              for i in range(0,len(raw),1800):
+                  print(f"FRAME_{name}_{i} "+raw[i:i+1800])
+          def go(page):
+              post('/url',{'url':base+page+'?lang=en'})
+          size(1440)
+          go("index.html")
+          for lang in ["en","ja"]:
+              if lang=="ja": js("document.querySelector('.language').click()")
+              assert js("return document.documentElement.lang")==lang
+              for width in [1440,1280,1024,960,820,768,736,735,640,430,390,375,320]:
+                  size(width)
+                  time.sleep(.08)
+                  if width in ([1440,736,390] if lang=="en" else [1024,320]):
+                      snap(lang+str(width),0,780 if width<736 else 660,1 if width<=1024 else .88)
+                  test=js("""const img=document.querySelector('.portrait img'),canvas=document.querySelector('.portrait canvas'),box=img.getBoundingClientRect(),name=document.querySelector('h1');
+                      const overlaps=[...document.querySelectorAll('.profile > *')].some(el=>{let r=el.getBoundingClientRect();return r.left<box.right && r.right>box.left && r.bottom>box.top && r.top<box.bottom;});
+                      return [document.documentElement.scrollWidth<=innerWidth,img.complete&&img.naturalWidth===660&&img.naturalHeight===660,!overlaps,canvas.width>0 && canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data.some(v=>v>0),name.clientHeight<parseFloat(getComputedStyle(name).lineHeight)*1.5]""")
+                  print("CHECK",width,lang,test)
+                  assert all(test[:4]), (lang,width,test)
+          print("PASS portrait")
+          PY
