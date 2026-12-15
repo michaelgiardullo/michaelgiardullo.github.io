@@ -21,7 +21,30 @@
     }
   }
 
+  const theme = document.querySelector('.theme');
+  function renderTheme(lang) {
+    if (!theme) return;
+    const light = document.documentElement.dataset.theme === 'light';
+    theme.title = lang === 'ja'
+      ? (light ? 'ダークモードに切り替え' : 'ライトモードに切り替え')
+      : (light ? 'Switch to dark mode' : 'Switch to light mode');
+    theme.setAttribute('aria-label', theme.title);
+    document.querySelector('meta[name="theme-color"]').content =
+      getComputedStyle(document.documentElement).getPropertyValue('--paper').trim();
+    theme.hidden = false;
+  }
+
+  theme?.addEventListener('click', () => {
+    const root = document.documentElement;
+    root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+    renderTheme(root.lang);
+    try {
+      localStorage.setItem('portfolio.theme', root.dataset.theme);
+    } catch { /* Keep the choice for this page even when storage is blocked. */ }
+  });
+
   function render(lang) {
+    renderTheme(lang);
     document.documentElement.lang = lang;
     for (const item of texts) item.el.textContent = item[lang];
     for (const item of labels) item.el.setAttribute('aria-label', item[lang]);

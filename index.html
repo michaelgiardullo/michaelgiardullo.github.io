@@ -10,8 +10,16 @@
   <meta property="og:description" data-ja-content="東京を拠点に手がけたデータエンジニアリング、AI活用、製品設計の事例を紹介します。" content="Selected work in data engineering, applied AI and product design. Based in Tokyo, Japan.">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=16">
-  <script defer src="script.js?v=14"></script>
+  <script>
+    // Apply the saved homepage palette before the first paint.
+    try {
+      if (localStorage.getItem('portfolio.theme') === 'light') {
+        document.documentElement.dataset.theme = 'light';
+      }
+    } catch { /* Private browsing may disable storage. */ }
+  </script>
+  <link rel="stylesheet" href="styles.css?v=17">
+  <script defer src="script.js?v=17"></script>
   <link rel="stylesheet" href="preview.css?v=16" media="screen">
   <script defer src="preview.js?v=16"></script>
 </head>
@@ -23,6 +31,15 @@
       <a href="#projects" data-ja="開発事例">Projects</a>
       <a href="#skills" data-ja="スキル">Skills</a>
       <a href="https://www.linkedin.com/in/mikegiardullo/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+      <button type="button" class="theme" hidden aria-label="Switch to light mode">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <g class="sun">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/>
+          </g>
+          <path class="moon" d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/>
+        </svg>
+      </button>
       <button type="button" class="language" lang="ja" hidden>日本語</button>
     </nav>
   </header>
