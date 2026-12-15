@@ -73,7 +73,8 @@
     ctx.scale(scale, scale);
     ctx.fillStyle = '#fff';
 
-    // The rows sweep over two ridges. Fade all four edges into the background.
+    // Keep the two ridges visible on either side of the portrait.
+    const radius = Math.min(1, width / 420);
     for (let row = 1; row < 46; row++) {
       const v = row / 46;
       for (let col = 1; col < 86; col++) {
@@ -82,11 +83,11 @@
         const crest = Math.sin(u * 6.4 + v * 2.8 - 1.25);
         const y = height * (.29 + .42 * v + .17 * crest
           + .08 * Math.cos(11 * u - 4 * v));
-        const fade = Math.sin(Math.PI * u) * Math.sin(Math.PI * v);
+        const fade = Math.sin(Math.PI * v) * Math.min(1, u * 4, (1 - u) * 4);
         const light = .5 + .5 * Math.cos(6.4 * u + 2.8 * v - 1.25);
-        ctx.globalAlpha = fade * (.26 + .66 * light) * Math.min(1, u * 3);
+        ctx.globalAlpha = fade * (.32 + .58 * light);
         ctx.beginPath();
-        ctx.arc(x, y, .55 + .65 * v, 0, Math.PI * 2);
+        ctx.arc(x, y, radius * (.55 + .65 * v), 0, Math.PI * 2);
         ctx.fill();
       }
     }
