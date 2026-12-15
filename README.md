@@ -1,45 +1,18 @@
-# Michael Christopher Giardullo — Personal Site
+# Michael Giardullo — portfolio
 
-A zero-backend static one-page site built for GitHub Pages.
+A single responsive page for [michaelgiardullo.github.io](https://michaelgiardullo.github.io/).
 
-## Files
+- `index.html` contains the introduction, selected projects, skills and profile links.
+- `styles.css` contains the monochrome layout and Helvetica Neue font stack.
+- `script.js` draws the optional desktop illustration. All content and links work without JavaScript.
+- `assets/favicon.svg` contains the monochrome favicon.
 
-- `index.html` — page content and structure
-- `styles.css` — complete responsive design
-- `script.js` — tiny progressive-enhancement script for reveal transitions and the footer year
-- `assets/favicon.svg` — monogram favicon
-- `assets/headshot-placeholder.svg` — fallback image if the GitHub avatar is unavailable
+## Preview
 
-## Run locally
+Run `python3 -m http.server 8000` in the repository root and open http://localhost:8000/.
+No dependency installation or build step is needed.
 
-From this folder:
+## Publish
 
-```bash
-python3 -m http.server 8000
-```
-
-Then open `http://localhost:8000`.
-
-## Publish with GitHub Pages
-
-Create a public repository named `michaelgiardullo.github.io`, put these files in the repository root, and enable GitHub Pages from the repository settings if it is not enabled automatically.
-
-The site will be available at `https://michaelgiardullo.github.io/` before a custom domain is connected.
-
-## Easy edits
-
-### Replace the headshot
-
-Add your photo as `assets/headshot.jpg` and change the portrait `src` in `index.html` to:
-
-```html
-src="assets/headshot.jpg"
-```
-
-### Add real Power BI work
-
-Replace the stylized `.bi-visual` block with a screenshot image and wrap it in the relevant report/project link. Keep the explanatory copy short and describe the business question, model, and outcome rather than just the visuals.
-
-### Add a public email later
-
-Add a `mailto:` link in the footer/nav once you decide which address should be public.
+The Pages workflow deploys pushes to `main`. Before merging, check the profile links and
+the single-column phone and two-column desktop layouts. Link only to publicly accessible material.
