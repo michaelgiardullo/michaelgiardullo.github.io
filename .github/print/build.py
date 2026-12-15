@@ -19,7 +19,7 @@ def matrix(url):
     return qr.get_matrix()
 
 
-def render(browser, lang):
+def render(browser, lang, theme):
     page = browser.new_page(viewport={"width": 1200, "height": 1100}, device_scale_factor=3)
 
     # Use public URLs for links, but load only the files in the current checkout.
@@ -34,12 +34,16 @@ def render(browser, lang):
     page.route("**/*", local)
     page.goto(f"{ORIGIN}/?lang={lang}")
     assert page.locator("html").get_attribute("lang") == lang
+    if theme == "light":
+        page.locator(".theme").click()
+    suffix = "-Light" if theme == "light" else ""
+    output = ROOT / f"Michael-Giardullo-{lang.upper()}{suffix}.pdf"
+    assert page.locator(".pdf-download").evaluate("a => a.href") == f"{ORIGIN}/{output.name}"
     page.add_style_tag(path=HERE / "print.css")
     urls = page.evaluate((HERE / "layout.js").read_text())
     codes = {url: matrix(url) for url in set(urls)}
     sizes = page.evaluate((HERE / "finish.js").read_text(), codes)
-    print(f"{lang}: type sizes in points {sizes}")
-    output = ROOT / f"Michael-Giardullo-{lang.upper()}.pdf"
+    print(f"{lang} {theme}: type sizes in points {sizes}")
     page.pdf(path=output, print_background=True, prefer_css_page_size=True,
              display_header_footer=False, tagged=True)
     page.close()
@@ -56,5 +60,6 @@ if __name__ == "__main__":
         chrome = os.getenv("CHROME_PATH") or shutil.which("google-chrome")
         browser = playwright.chromium.launch(executable_path=chrome, args=["--disable-gpu"])
         for language in ("en", "ja"):
-            render(browser, language)
+            for theme in ("dark", "light"):
+                render(browser, language, theme)
         browser.close()

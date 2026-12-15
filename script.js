@@ -23,8 +23,10 @@
 
   const theme = document.querySelector('.theme');
   function renderTheme(lang) {
-    if (!theme) return;
     const light = document.documentElement.dataset.theme === 'light';
+    const pdf = document.querySelector('.pdf-download');
+    if (pdf) pdf.href = `Michael-Giardullo-${lang.toUpperCase()}${light ? '-Light' : ''}.pdf`;
+    if (!theme) return;
     theme.title = lang === 'ja'
       ? (light ? 'ダークモードに切り替え' : 'ライトモードに切り替え')
       : (light ? 'Switch to dark mode' : 'Switch to light mode');
@@ -54,8 +56,6 @@
       dest.searchParams.set('lang', lang);
       link.href = dest.href;
     }
-    const pdf = document.querySelector('.pdf-download');
-    if (pdf) pdf.href = 'Michael-Giardullo-' + lang.toUpperCase() + '.pdf';
     button.lang = lang === 'ja' ? 'en' : 'ja';
     button.textContent = lang === 'ja' ? 'English' : '日本語';
   }
