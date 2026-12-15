@@ -179,10 +179,6 @@ li, .project-link {
   color: var(--paper);
   text-decoration: none;
 }
-@media (pointer: coarse) {
-  .project-meta:has(.project-actions) { row-gap: 18px; }
-  .project-link::after { content: ""; position: absolute; inset: -9px -4px; }
-}
 @media (max-width: 28rem), (min-width: 46rem) and (max-width: 57rem) {
   .project-meta { gap: 6px; }
   ul { gap: 5px; }
@@ -211,21 +207,6 @@ footer { border-top: 1px solid var(--rule); padding-block: 20px; }
   .role { font-size: min(2.8vw, 2rem); }
   html:lang(ja) .intro .role { font-size: min(2.55vw, 1.95rem); }
 }
-@media (max-width: 45.999rem) {
-  .intro { padding-top: 22px; }
-}
-@media (max-width: 33rem) {
-  nav { min-height: 62px; }
-  nav, footer { font-size: .8rem; }
-  .brand { font-size: 1.12rem; }
-  .location { font-size: .8rem; }
-  .bio { font-size: .98rem; }
-  .actions a { padding-inline: 15px; }
-  .cards { gap: 12px; }
-  .home { flex-basis: 100%; }
-  footer { padding-block: 10px 20px; }
-}
-
 .language {
   background: transparent;
   color: var(--ink);
@@ -245,18 +226,85 @@ html:lang(ja) :is(h2, h3, dt, .role) { letter-spacing: 0; line-height: 1.45; }
 html:lang(ja) :is(.bio, article p, dd) { line-height: 1.8; line-break: strict; }
 html:lang(ja) .role { font-size: clamp(1rem, 4.65vw, 1.95rem); }
 
-@media (max-width: 33rem) {
-  nav { column-gap: 12px; }
-  .language { min-width: 66px; padding-inline: 8px; }
-}
-@media (max-width: 24rem) {
-  /* The profile and footer still provide LinkedIn on small screens. */
-  nav a[target="_blank"] { display: none; }
-}
-
 .actions .pdf-download svg { flex-shrink: 0; margin-left: .12em; }
-@media (max-width: 33rem), (min-width: 46rem) and (max-width: 65rem) {
-  .actions { display: grid; grid-template-columns: max-content max-content; }
-  .actions a { justify-content: center; }
-  .actions .pdf-download { grid-column: 1 / -1; }
+
+/* Size the actions from their own column, including split screen and landscape. */
+@media screen {
+  html { -webkit-text-size-adjust: 100%; }
+  .profile { container-type: inline-size; }
+  @container (max-width: 30rem) {
+    .actions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+    .actions a { justify-content: center; padding-inline: 8px; min-height: 48px; font-size: .95rem; }
+    .actions .pdf-download { grid-column: 1 / -1; }
+  }
+}
+@media screen and (max-width: 65rem), screen and (pointer: coarse) {
+  .project-link {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: .28em;
+    min-height: 46px;
+    font-size: .9rem;
+    padding: 8px 12px;
+    border-radius: 6px;
+    white-space: normal;
+    text-align: center;
+    overflow-wrap: anywhere;
+    flex: 1;
+  }
+  .project-actions { width: 100%; }
+  .project-actions > :only-child { flex: 0 1 49%; margin-left: auto; }
+  .project-meta:has(.project-actions) { row-gap: 16px; }
+  article, dl > div, .cards { min-width: 0; overflow-wrap: anywhere; }
+  li { font-size: .8rem; }
+  .language { font-size: .88rem; }
+}
+@media screen and (max-width: 45.999rem) {
+  nav { min-height: 64px; column-gap: clamp(8px, 3.2vw, 20px); }
+  nav a { min-width: 44px; justify-content: center; }
+  nav, footer { font-size: clamp(.84rem, 3.45vw, .96rem); }
+  .brand { font-size: clamp(1.18rem, 5vw, 1.4rem); }
+  .language { min-width: 64px; padding-inline: 8px; }
+  .intro { padding-block: clamp(12px, 3.8vw, 24px) clamp(30px, 8vw, 48px); }
+  .portrait { width: min(100%, 28rem); aspect-ratio: 1.92; margin-bottom: clamp(12px, 4vw, 22px); }
+  .location { font-size: clamp(.8rem, 3.5vw, .96rem); margin-bottom: 12px; }
+  .location span:not([aria-hidden]) { display: inline-block; }
+  h1 { font-size: clamp(2rem, 11.3vw, 4.75rem); }
+  .role { margin-top: 8px; font-size: clamp(1.2rem, 5.8vw, 2rem); text-wrap: balance; }
+  html:lang(ja) .role { font-size: clamp(1.05rem, 5.15vw, 1.95rem); }
+  .bio, article p, dd { font-size: clamp(1rem, .81rem + .8vw, 1.12rem); text-wrap: pretty; }
+  .bio { margin-top: 16px; }
+  .actions { margin-top: 22px; }
+  h2 { font-size: clamp(1.48rem, 6.3vw, 1.85rem); margin-bottom: 18px; }
+  h3 { font-size: clamp(1.27rem, 5.35vw, 1.52rem); }
+  dt { font-size: 1.14rem; }
+  article { padding: clamp(15px, 4.7vw, 25px); }
+  article p { margin: 10px 0 18px; }
+  .cards { gap: 14px; }
+  .project-link { font-size: clamp(.855rem, 3.8vw, 1rem); padding-inline: 5px; }
+  .project-actions { gap: 8px; }
+  footer { padding-block: 12px max(16px, env(safe-area-inset-bottom)); }
+}
+@media screen and (min-width: 46rem) and (max-width: 53rem) {
+  .project-link { padding-inline: 6px; }
+  .project-link:first-child:not(:only-child) { flex-grow: 1.18; }
+}
+@media screen and (orientation: landscape) and (max-height: 32rem) {
+  nav { min-height: 56px; }
+  .intro { padding-block: 22px; }
+  .location { margin-bottom: 10px; }
+  .role { margin-top: 6px; }
+  .bio { margin-top: 14px; }
+  .actions { margin-top: 18px; }
+  .portrait { max-height: 58svh; }
+}
+@media screen and (max-width: 24.5rem) {
+  nav a[target="_blank"] { display: none; }
+  .home { flex-basis: 100%; }
+  .project-link:first-child:not(:only-child) { flex-grow: 1.26; }
+}
+@media screen and (max-width: 21rem) {
+  .location span[aria-hidden] { margin-inline: 0; }
+  .actions a { font-size: .89rem; }
 }

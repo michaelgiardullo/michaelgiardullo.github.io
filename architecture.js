@@ -13,7 +13,7 @@
         x, y, right:x+r.width, bottom:y+r.height, cx:x+r.width/2, cy:y+r.height/2
       };
     }
-    const mobile = matchMedia('(max-width:760px)').matches;
+    const mobile = getComputedStyle(chart.querySelector('.layer')).display === 'flex';
     const paths = chart.dataset.edges.split(' ').map(edge => {
       const [from,to,both] = edge, a = rects[from], b = rects[to];
       let d;

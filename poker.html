@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title data-ja="New Poker Variation — 比較分析">New Poker Variation — Analytics</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="projects.css?v=9">
+  <link rel="stylesheet" href="projects.css?v=16">
   <script src="script.js?v=5" defer></script>
   <script defer src="poker.js?v=9"></script>
 </head>
@@ -64,11 +64,11 @@
       </div>
       <p id="stakes"></p>
       <div class="settings">
-        <label><span data-ja="レーキ率（%）">Rake (%)</span><input id="rate" type="number" min="0" max="100" step="any" required value="10"></label>
-        <label><span data-ja="上限額（$ / ポット）">Cap per pot ($)</span><input id="cap" type="number" min="0" step="any" required value="6"></label>
-        <label><span data-ja="ビッグブラインド（$）">Big blind ($)</span><input id="bb" type="number" min="0.01" step="any" required value="2"></label>
-        <label><span data-ja="アンティ（$ / 1人）">Ante per player ($)</span><input id="ante" type="number" min="0" step="0.01" required value="0.25" aria-describedby="stakes"></label>
-        <label><span data-ja="徴収対象の割合（%）">Pots raked (%)</span><input id="share" type="number" min="0" max="100" step="any" placeholder="By game" aria-describedby="help"></label>
+        <label><span data-ja="レーキ率（%）">Rake (%)</span><input id="rate" type="number" inputmode="decimal" min="0" max="100" step="any" required value="10"></label>
+        <label><span data-ja="上限額（$ / ポット）">Cap per pot ($)</span><input id="cap" type="number" inputmode="decimal" min="0" step="any" required value="6"></label>
+        <label><span data-ja="ビッグブラインド（$）">Big blind ($)</span><input id="bb" type="number" inputmode="decimal" min="0.01" step="any" required value="2"></label>
+        <label><span data-ja="アンティ（$ / 1人）">Ante per player ($)</span><input id="ante" type="number" inputmode="decimal" min="0" step="0.01" required value="0.25" aria-describedby="stakes"></label>
+        <label><span data-ja="徴収対象の割合（%）">Pots raked (%)</span><input id="share" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="By game" aria-describedby="help"></label>
       </div>
       <p id="help" class="fine" data-ja="徴収割合を入力すると全形式に適用します。空欄ではゲームごとの推定値を使います。">Enter a percentage for all four games or leave it blank for game-specific estimates.</p>
       <label id="fold-rule"><input type="checkbox" id="collect" checked>
