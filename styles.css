@@ -253,3 +253,10 @@ html:lang(ja) .role { font-size: clamp(1rem, 4.65vw, 1.95rem); }
   /* The profile and footer still provide LinkedIn on small screens. */
   nav a[target="_blank"] { display: none; }
 }
+
+.actions .pdf-download svg { flex-shrink: 0; margin-left: .12em; }
+@media (max-width: 33rem), (min-width: 46rem) and (max-width: 65rem) {
+  .actions { display: grid; grid-template-columns: max-content max-content; }
+  .actions a { justify-content: center; }
+  .actions .pdf-download { grid-column: 1 / -1; }
+}

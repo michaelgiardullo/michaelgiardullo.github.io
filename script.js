@@ -31,6 +31,8 @@
       dest.searchParams.set('lang', lang);
       link.href = dest.href;
     }
+    const pdf = document.querySelector('.pdf-download');
+    if (pdf) pdf.href = 'Michael-Giardullo-' + lang.toUpperCase() + '.pdf';
     button.lang = lang === 'ja' ? 'en' : 'ja';
     button.textContent = lang === 'ja' ? 'English' : '日本語';
   }

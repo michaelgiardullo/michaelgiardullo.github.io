@@ -1,0 +1,114 @@
+@page { size: A4 portrait; margin: 0; }
+:root { --fit: 1; color-scheme: light; }
+html,body { margin: 0; padding: 0; width: 210mm; background: #101010; }
+body {
+  font-family: "Liberation Sans", Arial, "Noto Sans CJK JP", sans-serif;
+  color: #f7f7f7;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.sheet {
+  width: 210mm;
+  height: 296.8mm;
+  padding: 9mm 11mm;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  break-after: page;
+  background: #101010;
+}
+.sheet:last-child { break-after: auto; }
+.sheet > * { flex: none; }
+.sheet .mast {
+  display: flex;
+  align-items: center;
+  padding-bottom: 3mm;
+  border-bottom: .25mm solid #444;
+  line-height: 1;
+  gap: 4mm;
+}
+.mark { font-size: 16pt; font-weight: 700; letter-spacing: -.065em; }
+.address { font-size: 9pt; color: #ccc; }
+.counter { font-size: 8pt; margin-left: auto; letter-spacing: .1em; white-space: pre; color: #ccc; font-weight: 600; }
+.sheet .intro {
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-direction: row-reverse;
+  min-height: 61mm;
+}
+.sheet .portrait { position: relative; inset: auto; transform: none; margin: 0; width: 40%; aspect-ratio: 1.42; }
+.sheet .profile { width: 59%; }
+.sheet .location { margin: 0 0 3.5mm; color: #ccc; font-size: 9pt; }
+.sheet h1 { font-size: calc(30pt * var(--fit)); letter-spacing: -.062em; white-space: nowrap; }
+html .sheet .intro .role { margin-top: 1.7mm; font-size: calc(14pt * var(--fit)); }
+.sheet .bio { width: 100%; max-width: none; margin-top: 3mm; font-size: calc(10.3pt * var(--fit)); line-height: 1.4; color: #d5d5d5; }
+.sheet .codes {
+  display: flex;
+  flex: none;
+  min-height: 0;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  gap: 4mm;
+  align-items: center;
+}
+.sheet nav.codes { padding: 3mm 3mm 3.6mm; border-block: .25mm solid #444; }
+.sheet .code {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.6mm;
+  align-items: center;
+  font-size: 8.4pt;
+  line-height: 1.15;
+  color: #eee;
+  font-weight: 600;
+  white-space: nowrap;
+  min-width: 23mm;
+  min-height: 0;
+  text-decoration: none;
+}
+.sheet .code svg { display: block; width: 21mm; height: 21mm; background: white; border-radius: 1mm; fill: black; }
+.sheet nav .code svg { width: 20mm; height: 20mm; }
+.sheet .project-heading { display:flex; align-items:baseline; justify-content:space-between; margin: 4.5mm 0 3.5mm; }
+.hint { font-size: 8.8pt; color: #ccc; }
+.sheet h2 { margin: 0; font-size: 18pt; letter-spacing: -.04em; line-height: 1.2; }
+.sheet .stack { flex: 1 0 auto; display: flex; flex-direction: column; gap: 2.8mm; }
+.page2 .stack { margin-top: 3.5mm; }
+.sheet article {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4mm;
+  border-radius: 2.5mm;
+  border: .25mm solid #454545;
+  background: #1b1b1b;
+  padding: calc(3.5mm * var(--fit)) 4.5mm;
+  break-inside: avoid;
+}
+.sheet .copy { flex: 1; min-width: 0; }
+.sheet h3 { font-size: calc(14pt * var(--fit)); line-height: 1.15; letter-spacing: -.035em; }
+.sheet article p {
+  margin: calc(1.6mm * var(--fit)) 0 calc(2.2mm * var(--fit));
+  font-size: calc(10pt * var(--fit)); line-height: 1.32; color: #d4d4d4;
+}
+.sheet ul { gap: 1.7mm; }
+.sheet li { font-size: calc(8pt * var(--fit)); line-height: 1.2; padding: .7mm 1.6mm; color: #e4e4e4; border-color: #606060; border-radius: 1mm; }
+.sheet #skills { margin: 0; border: 0; padding: calc(4.5mm * var(--fit)) 0; }
+.sheet dl { grid-template-columns: repeat(2, minmax(0,1fr)); gap: calc(2.7mm * var(--fit)) 7mm; margin-top: 3mm; }
+.sheet dt { font-size: calc(10.2pt * var(--fit)); line-height: 1.18; }
+.sheet dd { font-size: calc(9.15pt * var(--fit)); line-height: 1.26; margin-top: 1mm; color: #d0d0d0; }
+.sheet .end { display:flex; flex-wrap:nowrap; border-top:.25mm solid #444; padding: 3.5mm 0 0; gap: 2mm; justify-content:space-between; }
+.sheet .end .code svg { width: 19mm; height:19mm; }
+.sheet .end .code { font-size:8pt; }
+.sheet .identity a { display: block; min-height: 0; }
+.sheet .signature { font-size: 15pt; font-weight: bold; letter-spacing: -.04em; }
+html:lang(ja) .sheet :is(h2,h3,dt) { letter-spacing: 0; }
+html:lang(ja) .sheet :is(.code,li) { font-size: 7.5pt; }
+html:lang(ja) .sheet article p { font-size: calc(9.4pt * var(--fit)); line-height: 1.48; }
+html:lang(ja) .sheet dd { font-size: calc(8.8pt * var(--fit)); line-height: 1.35; }
+html:lang(ja) .sheet .bio { font-size: calc(9.6pt * var(--fit)); line-height: 1.52; }
+html:lang(ja) .sheet .intro .role { font-size: calc(12.7pt * var(--fit)); }
