@@ -1,0 +1,49 @@
+name: Portfolio browser check
+on:
+  push:
+    branches: ['portfolio/japanese-language-switch']
+permissions:
+  contents: read
+jobs:
+  layout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check navigation and responsive layout in Chrome
+        run: |
+          set -eu
+          python3 -m http.server 8000 --bind 127.0.0.1 >/dev/null 2>&1 &
+          chromedriver --port=9515 &
+          sleep 2
+          python3 - <<'PY'
+          import json, urllib.request
+          def call(route, payload):
+              req = urllib.request.Request("http://127.0.0.1:9515/session"+route, data=json.dumps(payload).encode(), headers={"Content-Type":"application/json"})
+              with urllib.request.urlopen(req) as r:
+                  return json.load(r)['value']
+          options = {'browserName':'chrome','goog:chromeOptions':{'args':['--headless=new','--disable-dev-shm-usage']}}
+          session = call('',{'capabilities':{'alwaysMatch':options}})['sessionId']
+          def post(route, payload):
+              return call('/'+session+route,payload)
+          def js(src):
+              return post('/execute/sync',{'script':src,'args':[]})
+          import time,base64,io
+          def capture(tag):
+              raw=post('/goog/cdp/execute',{'cmd':'Page.captureScreenshot','params':{'format':'webp','quality':88}})['data']
+              for i in range(0,len(raw),1800):
+                  print(f"FRAME_{tag}_{i} "+raw[i:i+1800])
+          post('/goog/cdp/execute',{'cmd':'Emulation.setDeviceMetricsOverride','params':{'width':1200,'height':750,'deviceScaleFactor':1,'mobile':False}})
+          post('/timeouts',{'pageLoad':65000})
+          for key,url in [('perfect','https://turbeyen-staging.onrender.com/perfect-lines/'),('poker','https://bluff-catch-rooms.onrender.com/?play=revenge-plo')]:
+              try:
+                  post('/url',{'url':url})
+                  for _ in range(18):
+                      time.sleep(2)
+                      if not js("return /loading|waking up|starting up/i.test(document.title+' '+document.body.innerText.slice(0,80))"): break
+                  print('PUBLIC',key,js('return [location.href,document.title,document.body.innerText.slice(0,200)]'))
+                  capture(key)
+              except Exception as e: print('unavailable',key,str(e))
+          PY
