@@ -1,3 +1,56 @@
+// Keep the English markup usable even when scripting or storage is blocked.
+(() => {
+  const button = document.querySelector('.language');
+  if (!button) return;
+
+  const preference = 'portfolio.language';
+  const texts = Array.from(document.querySelectorAll('[data-ja]'),
+    el => ({ el, en: el.textContent, ja: el.dataset.ja }));
+  const labels = Array.from(document.querySelectorAll('[data-ja-label]'),
+    el => ({ el, en: el.getAttribute('aria-label'), ja: el.dataset.jaLabel }));
+  const metadata = Array.from(document.querySelectorAll('[data-ja-content]'),
+    el => ({ el, en: el.content, ja: el.dataset.jaContent }));
+
+  function language() {
+    const query = new URL(location.href).searchParams.get('lang');
+    if (query === 'ja' || query === 'en') return query;
+    try {
+      return localStorage.getItem(preference) === 'ja' ? 'ja' : 'en';
+    } catch {
+      return 'en';
+    }
+  }
+
+  function render(lang) {
+    document.documentElement.lang = lang;
+    for (const item of texts) item.el.textContent = item[lang];
+    for (const item of labels) item.el.setAttribute('aria-label', item[lang]);
+    for (const item of metadata) item.el.content = item[lang];
+    button.lang = lang === 'ja' ? 'en' : 'ja';
+    button.textContent = lang === 'ja' ? 'English' : '日本語';
+  }
+
+  button.addEventListener('click', () => {
+    const lang = button.lang;
+    render(lang);
+    const url = new URL(location.href);
+    url.searchParams.set('lang', lang);
+    history.replaceState(history.state, '', url);
+    try {
+      localStorage.setItem(preference, lang);
+    } catch {
+      // The URL still preserves the language on reload.
+    }
+  });
+
+  render(language());
+  button.hidden = false;
+  window.addEventListener('popstate', () => {
+    const lang = language();
+    if (lang !== document.documentElement.lang) render(lang);
+  });
+})();
+
 // Decorative, static point field. The portfolio works without JavaScript.
 (() => {
   const canvas = document.querySelector('.intro canvas');

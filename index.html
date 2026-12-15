@@ -4,23 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101010">
-  <title>Michael Giardullo — Data Engineering &amp; Applied AI</title>
-  <meta name="description" content="Tokyo-based data engineer Michael Giardullo builds data pipelines, analytics tools and AI applications for writers and recruiters.">
-  <meta property="og:title" content="Michael Giardullo — Data Engineering &amp; Applied AI">
-  <meta property="og:description" content="Selected work in data engineering, applied AI and product design. Based in Tokyo, Japan.">
+  <title data-ja="Michael Giardullo — データエンジニアリングとAI活用">Michael Giardullo — Data Engineering &amp; Applied AI</title>
+  <meta name="description" data-ja-content="東京を拠点に活動するデータエンジニア、Michael Giardulloのポートフォリオ。データ基盤の構築や、脚本執筆・採用業務を支援するAIツールの開発事例を紹介します。" content="Tokyo-based data engineer Michael Giardullo builds data pipelines, analytics tools and AI applications for writers and recruiters.">
+  <meta property="og:title" data-ja-content="Michael Giardullo — データエンジニアリングとAI活用" content="Michael Giardullo — Data Engineering &amp; Applied AI">
+  <meta property="og:description" data-ja-content="東京を拠点に手がけたデータエンジニアリング、AI活用、製品設計の事例を紹介します。" content="Selected work in data engineering, applied AI and product design. Based in Tokyo, Japan.">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-  <script defer src="script.js"></script>
+  <link rel="stylesheet" href="styles.css?v=ja1">
+  <script defer src="script.js?v=ja1"></script>
 </head>
 <body id="top">
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#main" data-ja="本文へスキップ">Skip to content</a>
   <header>
-    <nav class="wrap" aria-label="Main navigation">
-      <a class="brand" href="#top" aria-label="Michael Giardullo, back to top">MCG.</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
+    <nav class="wrap" aria-label="Main navigation" data-ja-label="メインナビゲーション">
+      <a class="brand" href="#top" aria-label="Michael Giardullo, back to top" data-ja-label="Michael Giardullo、ページ上部へ">MCG.</a>
+      <a href="#projects" data-ja="開発事例">Projects</a>
+      <a href="#skills" data-ja="スキル">Skills</a>
       <a href="https://www.linkedin.com/in/mikegiardullo/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+      <button type="button" class="language" lang="ja" hidden>日本語</button>
     </nav>
   </header>
 
@@ -28,64 +29,64 @@
     <section class="intro" aria-labelledby="name">
       <canvas aria-hidden="true"></canvas>
       <div class="profile">
-        <p class="location">Tokyo, Japan <span aria-hidden="true">·</span> Authorized to work in Japan</p>
+        <p class="location"><span data-ja="東京在住">Tokyo, Japan</span> <span aria-hidden="true">·</span> <span data-ja="日本国内で就労可能">Authorized to work in Japan</span></p>
         <h1 id="name">Michael Giardullo.</h1>
-        <p class="role">Data Engineering &amp; Applied AI</p>
-        <p class="bio">I’m a data engineer with a background in analytics and BI. I build data pipelines and AI tools for people who work with text, from screenwriters to recruiters.</p>
+        <p class="role" data-ja="データエンジニアリングとAI活用">Data Engineering &amp; Applied AI</p>
+        <p class="bio" data-ja="データ分析とBIを専門とするデータエンジニアです。データパイプラインの構築に加え、脚本家の執筆や採用担当者の候補者探しを支援するAIツールを開発しています。">I’m a data engineer with a background in analytics and BI. I build data pipelines and AI tools for people who work with text, from screenwriters to recruiters.</p>
         <div class="actions">
-          <a class="primary" href="https://www.linkedin.com/in/mikegiardullo/" target="_blank" rel="noopener noreferrer">Get in touch <span aria-hidden="true">↗</span></a>
+          <a class="primary" href="https://www.linkedin.com/in/mikegiardullo/" target="_blank" rel="noopener noreferrer"><span data-ja="お問い合わせ">Get in touch</span> <span aria-hidden="true">↗</span></a>
           <a href="https://github.com/michaelgiardullo" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
 
     <section id="projects" aria-labelledby="projects-title">
-      <h2 id="projects-title">Selected projects</h2>
+      <h2 id="projects-title" data-ja="主な開発事例">Selected projects</h2>
       <div class="cards">
         <article>
-          <h3>AI Writing Engine</h3>
-          <p>I built a screenwriting tool that finds relevant passages in craft books and scripts. It drafts the action for a scene and leaves the dialogue to the writer.</p>
-          <ul aria-label="Writing engine technologies">
+          <h3 data-ja="AI脚本執筆支援ツール">AI Writing Engine</h3>
+          <p data-ja="脚本術の専門書や脚本から、執筆中のシーンに役立つ箇所を検索するツールです。AIが登場人物の動きや情景をト書きとして提案し、セリフは脚本家が書きます。">I built a screenwriting tool that finds relevant passages in craft books and scripts. It drafts the action for a scene and leaves the dialogue to the writer.</p>
+          <ul aria-label="Writing engine technologies" data-ja-label="AI Writing Engineの使用技術">
             <li>Python</li><li>PostgreSQL</li><li>RAG</li>
           </ul>
         </article>
 
         <article>
-          <h3>AI Recruiting Engine</h3>
-          <p>Recruiters can turn a job description into search terms, review the criteria and compare candidate experience against the role in English or Japanese.</p>
-          <ul aria-label="Recruiting engine technologies">
+          <h3 data-ja="AI採用支援ツール">AI Recruiting Engine</h3>
+          <p data-ja="求人票をもとに候補者の検索キーワードを提案します。採用担当者は検索条件を確認し、候補者の経験が募集要件にどの程度合うかを日本語または英語で比較できます。">Recruiters can turn a job description into search terms, review the criteria and compare candidate experience against the role in English or Japanese.</p>
+          <ul aria-label="Recruiting engine technologies" data-ja-label="AI Recruiting Engineの使用技術">
             <li>FastAPI</li><li>Pydantic</li><li>LLMs</li>
           </ul>
         </article>
 
         <article>
-          <h3>E-commerce Simulator</h3>
-          <p>I built a simulated shop to follow an order from checkout through a streaming data pipeline. Kafka carries the events, Spark processes them and dbt builds the reporting tables.</p>
-          <ul aria-label="Simulator technologies">
+          <h3 data-ja="ECシミュレーター">E-commerce Simulator</h3>
+          <p data-ja="ECサイトを模擬し、注文が確定してからレポートに反映されるまでのデータの流れを再現しました。Kafkaで注文イベントを配信し、Sparkで処理した後、dbtで集計用のテーブルを作成します。">I built a simulated shop to follow an order from checkout through a streaming data pipeline. Kafka carries the events, Spark processes them and dbt builds the reporting tables.</p>
+          <ul aria-label="Simulator technologies" data-ja-label="ECシミュレーターの使用技術">
             <li>Kafka</li><li>Spark</li><li>Delta Lake</li><li>dbt</li>
           </ul>
         </article>
 
         <article>
           <h3>DuBluff</h3>
-          <p>What happens to poker when players can challenge each other’s cards? I designed a second deck and built a playable simulator to compare the odds across rule changes.</p>
-          <ul aria-label="DuBluff technologies and disciplines">
-            <li>Simulation</li><li>Probability</li>
+          <p data-ja="相手の手札に異議を唱えられたら、ポーカーの戦略はどう変わるのか。ブラフ専用のカードを考案し、ルールの違いによる勝率の変化を実際にプレイしながら比較できるシミュレーターを開発しました。">What happens to poker when players can challenge each other’s cards? I designed a second deck and built a playable simulator to compare the odds across rule changes.</p>
+          <ul aria-label="DuBluff technologies and disciplines" data-ja-label="DuBluffの技術分野">
+            <li data-ja="シミュレーション">Simulation</li><li data-ja="確率分析">Probability</li>
           </ul>
         </article>
 
         <article>
           <h3>Perfect Lines</h3>
-          <p>A portable kit for marking out a rectangular volleyball court on sand. I designed the parts in CAD, built prototypes and developed the online store.</p>
-          <ul aria-label="Perfect Lines technologies and disciplines">
-            <li>Fusion 360</li><li>Prototyping</li><li>Django</li>
+          <p data-ja="砂浜に長方形のバレーボールコートを正確に設営するための携帯用キットです。CADを使った部品設計から試作、オンラインストアの開発まで手がけました。">A portable kit for marking out a rectangular volleyball court on sand. I designed the parts in CAD, built prototypes and developed the online store.</p>
+          <ul aria-label="Perfect Lines technologies and disciplines" data-ja-label="Perfect Linesの使用技術と開発工程">
+            <li>Fusion 360</li><li data-ja="試作">Prototyping</li><li>Django</li>
           </ul>
         </article>
 
         <article>
-          <h3>Analytics &amp; BI</h3>
-          <p>I work with teams to agree on what a metric means, translate that definition into SQL and build Power BI reports that let people explore the numbers behind it.</p>
-          <ul aria-label="Analytics technologies">
+          <h3 data-ja="データ分析・BI">Analytics &amp; BI</h3>
+          <p data-ja="業務担当者と指標の定義をすり合わせ、SQLで集計ロジックを実装します。Power BIのレポートでは、利用者が集計値の内訳まで確認できるようにしています。">I work with teams to agree on what a metric means, translate that definition into SQL and build Power BI reports that let people explore the numbers behind it.</p>
+          <ul aria-label="Analytics technologies" data-ja-label="データ分析・BIの使用技術">
             <li>Snowflake</li><li>SQL</li><li>Power BI</li><li>DAX</li>
           </ul>
         </article>
@@ -93,47 +94,47 @@
     </section>
 
     <section id="skills" aria-labelledby="skills-title">
-      <h2 id="skills-title">Technical capabilities</h2>
+      <h2 id="skills-title" data-ja="技術スキル">Technical capabilities</h2>
       <dl>
         <div>
-          <dt>Data engineering</dt>
-          <dd>SQL, relational databases, Snowflake, dbt, Apache Kafka, Apache Spark (PySpark), Apache Parquet, Delta Lake, event streaming, synthetic data generation</dd>
+          <dt data-ja="データエンジニアリング">Data engineering</dt>
+          <dd data-ja="SQL、リレーショナルデータベース、Snowflake、dbt、Apache Kafka、Apache Spark（PySpark）、Apache Parquet、Delta Lake、イベントストリーミング、合成データ生成">SQL, relational databases, Snowflake, dbt, Apache Kafka, Apache Spark (PySpark), Apache Parquet, Delta Lake, event streaming, synthetic data generation</dd>
         </div>
         <div>
-          <dt>Analytics engineering</dt>
-          <dd>Data marts, data quality testing, data lineage, Snowflake role-based access control</dd>
+          <dt data-ja="アナリティクスエンジニアリング">Analytics engineering</dt>
+          <dd data-ja="データマート、データ品質テスト、データリネージ、Snowflakeのロールベースアクセス制御">Data marts, data quality testing, data lineage, Snowflake role-based access control</dd>
         </div>
         <div>
-          <dt>Pipeline orchestration</dt>
-          <dd>Apache Airflow, Fivetran, dbt Cloud, scheduled and event-driven ETL/ELT pipelines</dd>
+          <dt data-ja="パイプライン管理・実行制御">Pipeline orchestration</dt>
+          <dd data-ja="Apache Airflow、Fivetran、dbt Cloud、定期実行・イベント駆動型のETL／ELTパイプライン">Apache Airflow, Fivetran, dbt Cloud, scheduled and event-driven ETL/ELT pipelines</dd>
         </div>
         <div>
-          <dt>Cloud infrastructure</dt>
-          <dd>AWS (EC2, S3, Lambda, EventBridge, IAM, Secrets Manager), Terraform fundamentals</dd>
+          <dt data-ja="クラウドインフラ">Cloud infrastructure</dt>
+          <dd data-ja="AWS（EC2、S3、Lambda、EventBridge、IAM、Secrets Manager）、Terraformの基礎">AWS (EC2, S3, Lambda, EventBridge, IAM, Secrets Manager), Terraform fundamentals</dd>
         </div>
         <div>
-          <dt>Applied AI</dt>
-          <dd>LLM integration, OpenAI API, retrieval-augmented generation (RAG), embeddings, semantic search, pgvector, MCP, OCR</dd>
+          <dt data-ja="AI活用">Applied AI</dt>
+          <dd data-ja="LLM連携、OpenAI API、検索拡張生成（RAG）、埋め込み、意味検索、pgvector、MCP、OCR">LLM integration, OpenAI API, retrieval-augmented generation (RAG), embeddings, semantic search, pgvector, MCP, OCR</dd>
         </div>
         <div>
-          <dt>Local LLMs</dt>
-          <dd>Ollama, Qwen, Gemma, local inference, memory management, prompt engineering, model evaluation</dd>
+          <dt data-ja="ローカルLLM">Local LLMs</dt>
+          <dd data-ja="Ollama、Qwen、Gemma、ローカル環境での推論、メモリ管理、プロンプト設計、モデル評価">Ollama, Qwen, Gemma, local inference, memory management, prompt engineering, model evaluation</dd>
         </div>
         <div>
-          <dt>Software engineering</dt>
-          <dd>Python, FastAPI, Django, PostgreSQL, Pydantic, pytest, REST APIs</dd>
+          <dt data-ja="ソフトウェア開発">Software engineering</dt>
+          <dd data-ja="Python、FastAPI、Django、PostgreSQL、Pydantic、pytest、REST API">Python, FastAPI, Django, PostgreSQL, Pydantic, pytest, REST APIs</dd>
         </div>
         <div>
-          <dt>DevOps &amp; automation</dt>
-          <dd>Docker, Linux, Git, GitHub Actions, self-hosted runners, CI/CD, Selenium</dd>
+          <dt data-ja="DevOps・自動化">DevOps &amp; automation</dt>
+          <dd data-ja="Docker、Linux、Git、GitHub Actions、セルフホストランナー、CI/CD、Selenium">Docker, Linux, Git, GitHub Actions, self-hosted runners, CI/CD, Selenium</dd>
         </div>
         <div>
-          <dt>Business intelligence</dt>
-          <dd>Power BI, DAX, Power Query, dimensional modelling, semantic models, row-level security, KPI definitions, Excel, VBA</dd>
+          <dt data-ja="ビジネスインテリジェンス">Business intelligence</dt>
+          <dd data-ja="Power BI、DAX、Power Query、ディメンショナルモデリング、セマンティックモデル、行レベルセキュリティ、KPI定義、Excel、VBA">Power BI, DAX, Power Query, dimensional modelling, semantic models, row-level security, KPI definitions, Excel, VBA</dd>
         </div>
         <div>
-          <dt>Enterprise integration</dt>
-          <dd>SAP S/4HANA, CDS views, OData, Salesforce, NetSuite, ERP data migration</dd>
+          <dt data-ja="業務システム連携">Enterprise integration</dt>
+          <dd data-ja="SAP S/4HANA、CDSビュー、OData、Salesforce、NetSuite、ERPデータ移行">SAP S/4HANA, CDS views, OData, Salesforce, NetSuite, ERP data migration</dd>
         </div>
       </dl>
     </section>
